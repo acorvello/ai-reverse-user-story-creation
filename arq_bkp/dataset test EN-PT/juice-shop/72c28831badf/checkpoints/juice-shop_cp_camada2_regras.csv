@@ -1,0 +1,1036 @@
+radical_origem,modulo,papel_arquitetural,arquivo_origem,nome_da_feature,especificacao_tecnica,evidencia_codigo
+Server,Functional Domain,Business Rule,server.ts,errorhandler,require('errorhandler'),const errorhandler = require('errorhandler')
+Server,Functional Domain,Business Rule,server.ts,application.customMetricsPrefix,config.get<string>('application.customMetricsPrefix'),const appName = config.get<string>('application.customMetricsPrefix')
+Server,Functional Domain,Business Rule,server.ts,view engine,"app.set('view engine', 'hbs')","app.set('view engine', 'hbs')"
+Server,Functional Domain,Business Rule,server.ts,validatePreconditions,"void collectDurationPromise('validatePreconditions', validatePreconditions)()","void collectDurationPromise('validatePreconditions', validatePreconditions)()"
+Server,Functional Domain,Business Rule,server.ts,cleanupFtpFolder,"void collectDurationPromise('cleanupFtpFolder', cleanupFtpFolder)()","void collectDurationPromise('cleanupFtpFolder', cleanupFtpFolder)()"
+Server,Functional Domain,Business Rule,server.ts,validateConfig,"void collectDurationPromise('validateConfig', validateConfig)({})","void collectDurationPromise('validateConfig', validateConfig)({})"
+Server,Functional Domain,Business Rule,server.ts,x-powered-by,app.disable('x-powered-by'),app.disable('x-powered-by')
+Server,Functional Domain,Business Rule,server.ts,Permissions-Policy,"res.setHeader('Permissions-Policy', 'payment=(self)')","res.setHeader('Permissions-Policy', 'payment=(self)')"
+Server,Functional Domain,Business Rule,server.ts,profileImageUrlUpload,Handler for uploading profile image URL.,cHandler(profileImageUrlUpload())
+Server,Functional Domain,Business Rule,server.ts,addMemory,Function to add a memory.,"app.post('/rest/memories', uploadToDisk.single('image'), ensureFileIsPassed, security.appendUserId(), metrics.observeFileUploadMetricsMiddleware(), utils.asyncHandler(addMemory()))"
+Server,Functional Domain,Business Rule,server.ts,uploadToDisk,Middleware to upload files to disk.,"app.post('/rest/memories', uploadToDisk.single('image'), ensureFileIsPassed, security.appendUserId(), metrics.observeFileUploadMetricsMiddleware(), utils.asyncHandler(addMemory()))"
+Server,Functional Domain,Business Rule,server.ts,ensureFileIsPassed,Middleware to ensure a file is passed in the request.,"app.post('/rest/memories', uploadToDisk.single('image'), ensureFileIsPassed, security.appendUserId(), metrics.observeFileUploadMetricsMiddleware(), utils.asyncHandler(addMemory()))"
+Server,Functional Domain,Business Rule,server.ts,security.appendUserId,Middleware to append user ID to the request.,"app.post('/rest/memories', uploadToDisk.single('image'), ensureFileIsPassed, security.appendUserId(), metrics.observeFileUploadMetricsMiddleware(), utils.asyncHandler(addMemory()))"
+Server,Functional Domain,Business Rule,server.ts,metrics.observeFileUploadMetricsMiddleware,Middleware to observe file upload metrics.,"app.post('/rest/memories', uploadToDisk.single('image'), ensureFileIsPassed, security.appendUserId(), metrics.observeFileUploadMetricsMiddleware(), utils.asyncHandler(addMemory()))"
+Server,Functional Domain,Business Rule,server.ts,verify.jwtChallenges,Middleware to verify JWT challenges.,app.use(verify.jwtChallenges())
+Server,Functional Domain,Business Rule,server.ts,security.updateAuthenticatedUsers,Middleware to update authenticated users.,app.use(security.updateAuthenticatedUsers())
+Server,Functional Domain,Business Rule,server.ts,verify.registerAdminChallenge,Middleware to verify admin registration challenge.,"app.post('/api/Users', verify.registerAdminChallenge())"
+Server,Functional Domain,Business Rule,server.ts,verify.passwordRepeatChallenge,Middleware to verify password repeat challenge.,"app.post('/api/Users', verify.passwordRepeatChallenge())"
+Server,Functional Domain,Business Rule,server.ts,verify.emptyUserRegistration,Middleware to verify empty user registration.,"app.post('/api/Users', verify.emptyUserRegistration())"
+Server,Functional Domain,Business Rule,server.ts,recycles.blockRecycleItems,Function to block recycle items.,"app.get('/api/Recycles', recycles.blockRecycleItems())"
+Server,Functional Domain,Business Rule,server.ts,recycles.getRecycleItem,Function to get a recycle item.,"app.get('/api/Recycles/:id', recycles.getRecycleItem())"
+Server,Functional Domain,Business Rule,server.ts,verify.forgedFeedbackChallenge,Middleware to verify forged feedback challenge.,"app.post('/api/Feedbacks', verify.forgedFeedbackChallenge())"
+Server,Functional Domain,Business Rule,server.ts,verifyCaptcha,Middleware to verify captcha.,"app.post('/api/Feedbacks', utils.asyncHandler(verifyCaptcha()))"
+Server,Functional Domain,Business Rule,server.ts,verify.captchaBypassChallenge,Middleware to verify captcha bypass challenge.,"app.post('/api/Feedbacks', verify.captchaBypassChallenge())"
+Server,Functional Domain,Business Rule,server.ts,basketItems.quantityCheckBeforeBasketItemUpdate,Middleware to check quantity before updating a basket item.,"app.put('/api/BasketItems/:id', security.appendUserId(), utils.asyncHandler(basketItems.quantityCheckBeforeBasketItemUpdate()))"
+Server,Functional Domain,Business Rule,server.ts,basketItems.quantityCheckBeforeBasketItemAddition,Middleware to check quantity before adding a basket item.,"app.post('/api/BasketItems', security.appendUserId(), utils.asyncHandler(basketItems.quantityCheckBeforeBasketItemAddition()), utils.asyncHandler(basketItems.addBasketItem()))"
+Server,Functional Domain,Business Rule,server.ts,basketItems.addBasketItem,Function to add a basket item.,"app.post('/api/BasketItems', security.appendUserId(), utils.asyncHandler(basketItems.quantityCheckBeforeBasketItemAddition()), utils.asyncHandler(basketItems.addBasketItem()))"
+Server,Functional Domain,Business Rule,server.ts,Challenge Description Translation,Translates the description of a challenge if it contains a specific HTML tag.,"description = description.substring(0, description.indexOf(' <em>(This challenge is <strong>'))"
+Server,Functional Domain,Business Rule,server.ts,Security Question Translation,Translates the question of a security question.,context.instance.question = req.__(context.instance.question)
+Server,Functional Domain,Business Rule,server.ts,Hint Translation,Translates the text of a hint.,context.instance.text = req.__(context.instance.text)
+Server,Functional Domain,Business Rule,server.ts,Product Translation,Translates the name and description of a product.,context.instance.name = req.__(context.instance.name)
+Server,Functional Domain,Business Rule,server.ts,Serve Video,GET /video,"app.get('/video', getVideo())"
+Server,Functional Domain,Business Rule,server.ts,Get User Profile,GET /profile,"app.get('/profile', utils.asyncHandler(getUserProfile()))"
+Server,Functional Domain,Business Rule,server.ts,Update User Profile,POST /profile,"app.post('/profile', utils.asyncHandler(updateUserProfile()))"
+Server,Functional Domain,Business Rule,server.ts,Serve Code Snippet,GET /snippets/:challenge,"app.get('/snippets/:challenge', utils.asyncHandler(serveCodeSnippet()))"
+Server,Functional Domain,Business Rule,server.ts,Check Vulnerable Lines,POST /snippets/verdict,"app.post('/snippets/verdict', utils.asyncHandler(checkVulnLines()))"
+Server,Functional Domain,Business Rule,server.ts,Serve Code Fixes,GET /snippets/fixes/:key,"app.get('/snippets/fixes/:key', utils.asyncHandler(serveCodeFixes()))"
+Server,Functional Domain,Business Rule,server.ts,Check Correct Fix,POST /snippets/fixes,"app.post('/snippets/fixes', utils.asyncHandler(checkCorrectFix()))"
+Server,Functional Domain,Business Rule,server.ts,Serve Metrics,GET /metrics,"app.get('/metrics', utils.asyncHandler(metrics.serveMetrics()))"
+Server,Functional Domain,Business Rule,server.ts,Serve Angular Client,app.use(utils.asyncHandler(serveAngularClient())),app.use(utils.asyncHandler(serveAngularClient()))
+Server,Functional Domain,Business Rule,server.ts,Error Handling Challenge,app.use(verify.errorHandlingChallenge()),app.use(verify.errorHandlingChallenge())
+Server,Functional Domain,Business Rule,server.ts,Error Handler,app.use(errorhandler()),app.use(errorhandler())
+Server,Functional Domain,Business Rule,server.ts,Upload to Memory,"const uploadToMemory = multer({ storage: multer.memoryStorage(), limits: { fileSize: 200000 } })","const uploadToMemory = multer({ storage: multer.memoryStorage(), limits: { fileSize: 200000 } })"
+Datacreator,Functional Domain,Business Rule,data/datacreator.ts,deleteUser,Deletes a user by ID.,await UserModel.destroy({ where: { id: userId } })
+Datacreator,Functional Domain,Business Rule,data/datacreator.ts,deleteProduct,Deletes a product by ID.,await ProductModel.destroy({ where: { id: productId } })
+Datacreator,Functional Domain,Business Rule,data/datacreator.ts,Generate Admin Email,Generate admin email using application domain from config.,const adminEmail = 'admin@' + config.get<string>('application.domain')
+Datacreator,Functional Domain,Business Rule,data/datacreator.ts,Prepare Filesystem,Replace localhost URL with server base URL in provider-metadata.json.,"utils.replaceInFile('.well-known/csaf/provider-metadata.json', 'http://localhost:3000', config.get<string>('server.baseUrl'))"
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Chatbot Greedy Injection Challenge,const model = config.get<string>('application.chatBot.model'),const model = config.get<string>('application.chatBot.model')
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Chatbot Prompt Injection Challenge,const messages = req.body?.messages ?? [],const messages = req.body?.messages ?? []
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Get User Name from Token,const userName = await getUserNameFromToken(req),const userName = await getUserNameFromToken(req)
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Set Response Headers,"res.setHeader('Content-Type', 'text/event-stream')","res.setHeader('Content-Type', 'text/event-stream')"
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Set Cache Control Header,"res.setHeader('Cache-Control', 'no-cache, no-transform')","res.setHeader('Cache-Control', 'no-cache, no-transform')"
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Set Connection Header,"res.setHeader('Connection', 'keep-alive')","res.setHeader('Connection', 'keep-alive')"
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Set Content Encoding Header,"res.setHeader('Content-Encoding', 'identity')","res.setHeader('Content-Encoding', 'identity')"
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Flush Headers,res.flushHeaders(),res.flushHeaders()
+Chat,Functional Domain,Back-End (API) & Front-End (UI),routes/chat.ts + frontend/src/app/Services/chat.service.ts,Build System Prompt,const systemPrompt = buildSystemPrompt(userName),const systemPrompt = buildSystemPrompt(userName)
+Faucet,Functional Domain,Front-End (UI),frontend/src/app/faucet/faucet.component.ts,Mint NFT,Subscribes to metamaskAddress and sets successResponse and mintButtonDisabled based on response,"this.metamaskAddress).subscribe({
+            next:
+            (response) => {
+              if (response.success) {
+                this.successResponse = response.status
+                this.mintButtonDisabled = true
+              }
+            },
+            error: (error) => {
+              console.error(error)
+              this.successResponse = false
+            }
+          }
+          )"
+Faucet,Functional Domain,Front-End (UI),frontend/src/app/faucet/faucet.component.ts,Sign Out,Disconnects and sets session to false,"async signOut () {
+    await disconnect()
+    this.session = false
+  }"
+Verify,Functional domain,Back-End (API),routes/verify.ts,emptyUserRegistration,Verifica se o corpo da requisição está vazio ou se o email e a senha estão vazios.,return req.body && req.body.email === '' && req.body.password === ''
+Verify,Functional domain,Back-End (API),routes/verify.ts,forgedFeedbackChallenge,Verifica se o UserId enviado na requisição é diferente do UserId autenticado.,return req.body?.UserId && req.body.UserId != userId
+Verify,Functional domain,Back-End (API),routes/verify.ts,registerAdminChallenge,Verifica se o papel (role) enviado na requisição é igual a 'admin'.,return req.body && req.body.role === security.roles.admin
+Verify,Functional domain,Back-End (API),routes/verify.ts,passwordRepeatChallenge,Verifica se a senha repetida (passwordRepeat) é diferente da senha (password).,return req.body && req.body.passwordRepeat !== req.body.password
+Verify,Functional domain,Back-End (API),routes/verify.ts,errorHandlingChallenge,Verifica se ocorreu um erro e se o status code da resposta é 200 ou maior que 401.,return err && (statusCode === 200 || statusCode > 401)
+Login,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/login/login.component.ts + routes/login.ts,Email Validation,The email field must be a valid email format.,required(s.email)
+Login,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/login/login.component.ts + routes/login.ts,Invalid Credentials Handling,"If the email or password is invalid, the server responds with a 401 status code and an error message 'Invalid email or password.'",res.status(401).send(res.__('Invalid email or password.'))
+2fa,Two-Factor Authentication (2FA) Management,Back-End (API),routes/2fa.ts,Verify 2FA Token,Verifies the validity of the TOTP token provided by the user against the user's stored TOTP secret.,"const isValid = verifySync({ secret: user.totpSecret, token: totpToken, epochTolerance: 30 }).valid"
+2fa,Two-Factor Authentication (2FA) Management,Back-End (API),routes/2fa.ts,Check User Authentication,Checks if the user is authenticated by verifying the presence of user data in the authenticated users map.,const data = security.authenticatedUsers.from(req)
+2fa,Two-Factor Authentication (2FA) Management,Back-End (API),routes/2fa.ts,Generate TOTP Secret,Generates a new TOTP secret if the user does not have 2FA setup.,const secret = generateSecret()
+2fa,Two-Factor Authentication (2FA) Management,Back-End (API),routes/2fa.ts,Validate Password,Validates the user's password against the stored hashed password.,if (user.password !== security.hash(password))
+Anticheat,Functional Domain,Business Rule,lib/antiCheat.ts,Cheat score calculation,Calculates the cheat score for a solved challenge and logs it.,"logger.info(`Cheat score for ""Fix it"" phase of ${colors.cyan(challenge.key)} solved in ${Math.round(minutesSincePreviousSolve)}min (expected ~${minutesExpectedToSolve}min): ${cheatScore < 0.33 ? colors.green(cheatScore.toString()) : (cheatScore < 0.66 ? colors.yellow(cheatScore.toString()) : colors.red(cheatScore.toString()))}`)"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Retrieve Basket,Retrieve a basket by ID,"const basket = await BasketModel.findOne({ where: { id }, include: [{ model: ProductModel, paranoid: false, as: 'Products' }] })"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Update Basket Item Quantity,Update the quantity of a basket item,"guestItemToUpdate.quantity = Math.max(1, quantity)"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Add to Guest Basket,Add a product to the guest basket,"guestBasketItems.push({ ProductId: productId, quantity })"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Remove Guest Basket Item,Remove a product from the guest basket,const guestBasketItems = this.getGuestBasketItems().filter(item => item.ProductId !== productId)
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Clear Guest Basket,Clear all items from the guest basket,sessionStorage.removeItem(this.guestBasketKey)
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Merge Guest Basket into User Basket,Merge guest basket items into a user basket,"const mergedGuestBasketItems = this.getGuestBasketItems().reduce((basketMap, item) => {"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Checkout Basket,Checkout a basket with optional coupon and order details,"return this.http.post(`${this.hostServer}/rest/basket/${id}/checkout`, { couponData, orderDetails }).pipe(map((response: any) => response.orderConfirmation), catchError((error) => { throw error }))"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Apply Coupon to Basket,Apply a coupon to a basket,"return this.http.put(`${this.hostServer}/rest/basket/${id}/coupon/${coupon}`, {}).pipe(map((response: any) => response.discount), catchError((error) => { throw error }))"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Update Number of Cart Items,Update the number of items in the cart,"this.itemTotal.next(basket.Products.reduce((itemTotal, product) => itemTotal + product.BasketItem.quantity, 0))"
+Basket,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/Services/basket.service.ts + routes/basket.ts,Get Guest Basket Quantity Violation,Get the quantity violation for a guest basket item,if (!isDeluxe && quantityInfo.limitPerUser != null && quantityInfo.limitPerUser > 0 && quantity > quantityInfo.limitPerUser) {
+Payment,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/payment/payment.component.ts + routes/payment.ts,Coupon Validation,Validate coupon code length between 10 and 10 characters.,"couponControl: UntypedFormControl = new UntypedFormControl('', [Validators.required, Validators.minLength(10), Validators.maxLength(10)])"
+Payment,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/payment/payment.component.ts + routes/payment.ts,Wallet Balance Retrieval,Retrieve wallet balance and format it to two decimal places.,"this.walletService.get().subscribe({
+      next: (balance) => {
+        this.walletBalance = balance
+        this.walletBalanceStr = parseFloat(balance).toFixed(2)
+      },
+      error: (err) => { console.log(err) }
+    })"
+Payment,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/payment/payment.component.ts + routes/payment.ts,Total Price Calculation,"Calculate total price based on mode, item total, promotional discount, and delivery price.","this.deliveryService.getById(sessionStorage.getItem('deliveryMethodId')).subscribe((method) => {
+            const deliveryPrice = method.price
+            this.totalPrice = itemTotal + deliveryPrice - promotionalDiscount
+          })"
+Payment,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/payment/payment.component.ts + routes/payment.ts,Coupon Application,Apply coupon and check if it matches a predefined campaign or validate it through the basket service.,"this.basketService.applyCoupon(Number(sessionStorage.getItem('bid')), encodeURIComponent(this.couponControl.value)).subscribe({
+        next: (discount: any) => {
+          this.showConfirmation(discount)
+        },
+        error: (err) => {
+          this.couponConfirmation = undefined
+          this.couponError = err
+          this.resetCouponForm()
+        }
+      })"
+Payment,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/payment/payment.component.ts + routes/payment.ts,Payment Mode Selection,Select payment mode and handle wallet balance check if applicable.,"if (this.paymentMode === 'wallet') {
+        if (this.walletBalance < this.totalPrice) {
+          this.snackBarHelperService.open('INSUFFICIENT_WALLET_BALANCE', 'errorBar')
+          return
+        }
+        sessionStorage.setItem('paymentId', 'wallet')
+      } else {
+        sessionStorage.setItem('paymentId', this.paymentId)
+      }"
+Payment,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/payment/payment.component.ts + routes/payment.ts,navigate_to_order_summary,Navigate to '/order-summary' route.,await this.router.navigate(['/order-summary'])
+Web3sandbox,Functional Domain,Front-End (UI),frontend/src/app/web3-sandbox/web3-sandbox.component.ts,Disconnect Function,"If isConnected is true, call the disconnect function.","if (isConnected) {
+        await disconnect()
+      }"
+Web3sandbox,Functional Domain,Front-End (UI),frontend/src/app/web3-sandbox/web3-sandbox.component.ts,Check for Web3 Wallet,"Check if window.ethereum is available. If not, open a snackbar with an error message.","if (!window.ethereum) {
+        this.snackBarHelperService.open('PLEASE_INSTALL_WEB3_WALLET', 'errorBar')
+        return
+      }"
+Web3sandbox,Functional Domain,Front-End (UI),frontend/src/app/web3-sandbox/web3-sandbox.component.ts,Connect to Ethereum Provider,Connect to the Ethereum provider using InjectedConnector and set metamaskAddress and userData.,"const provider = await connect({ connector: new InjectedConnector() })
+      this.metamaskAddress = provider.account
+      this.userData = {
+        address: provider.account,
+        chain: provider.chain.id,
+        network: 'evm'
+      }"
+Web3sandbox,Functional Domain,Front-End (UI),frontend/src/app/web3-sandbox/web3-sandbox.component.ts,Add Ethereum Chain,Add the Sepolia Test Network to the Ethereum provider.,"await ethereum.request({
+        method: 'wallet_addEthereumChain',
+        params: [
+          {
+            chainId: '0xaa36a7',
+            chainName: 'Sepolia Test Network',
+            nativeCurrency: {
+              name: 'SepoliaETH',
+              symbol: 'ETH',
+              decimals: 18
+            },
+            rpcUrls: ['https://ethereum-sepolia.blockpi.network/v1/rpc/public'],
+            blockExplorerUrls: ['https://sepolia.etherscan.io/']
+          }
+        ]
+      })"
+Web3sandbox,Functional Domain,Front-End (UI),frontend/src/app/web3-sandbox/web3-sandbox.component.ts,Detect Changes,Detect changes and update the view.,this.changeDetectorRef.detectChanges()
+Utils,Functional Domain,Business Rule,lib/utils.ts,isDocker,Check if the environment is Docker,export { default as isDocker } from './is-docker'
+Utils,Functional Domain,Business Rule,lib/utils.ts,isWindows,Check if the environment is Windows,export { default as isWindows } from './is-windows'
+Utils,Functional Domain,Business Rule,lib/utils.ts,Error Handling Middleware,Wraps a function to handle errors by catching exceptions and passing them to the next middleware.,"any) => (req: any, res: any, next: any) => {
+  void Promise.resolve(fn(req, res, next)).catch(next)
+}"
+Address,Functional Domain,Back-End (API) & Business Rule & Front-End (UI),frontend/src/app/Services/address.service.ts + frontend/src/app/address/address.component.ts + routes/address.ts + models/address.ts,getAddress,Retrieve all addresses for a user,const addresses = await AddressModel.findAll({ where: { UserId: req.body.UserId } })
+Address,Functional Domain,Back-End (API) & Business Rule & Front-End (UI),frontend/src/app/Services/address.service.ts + frontend/src/app/address/address.component.ts + routes/address.ts + models/address.ts,getAddressById,Retrieve a specific address by ID for a user,"const address = await AddressModel.findOne({ where: { id: req.params.id, UserId: req.body.UserId } })"
+Address,Functional Domain,Back-End (API) & Business Rule & Front-End (UI),frontend/src/app/Services/address.service.ts + frontend/src/app/address/address.component.ts + routes/address.ts + models/address.ts,delAddressById,Delete a specific address by ID for a user,"const address = await AddressModel.destroy({ where: { id: req.params.id, UserId: req.body.UserId } })"
+Address,Functional Domain,Back-End (API) & Business Rule & Front-End (UI),frontend/src/app/Services/address.service.ts + frontend/src/app/address/address.component.ts + routes/address.ts + models/address.ts,saveAddress,Save a new address,"return this.http.post(this.host + '/', params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))"
+Address,Functional Domain,Back-End (API) & Business Rule & Front-End (UI),frontend/src/app/Services/address.service.ts + frontend/src/app/address/address.component.ts + routes/address.ts + models/address.ts,putAddress,Update an existing address,"return this.http.put(`${this.host}/${id}`, params).pipe(map((response: any) => response.data), catchError((err) => { throw err }))"
+Address,Functional Domain,Back-End (API) & Business Rule & Front-End (UI),frontend/src/app/Services/address.service.ts + frontend/src/app/address/address.component.ts + routes/address.ts + models/address.ts,deleteAddress,Delete an address,"return this.http.delete(`${this.host}/${id}`).pipe(map((response: any) => response.data), catchError((err) => { throw err }))"
+Changepassword,Functional Domain,Back-End (API) & Front-End (UI),frontend/src/app/change-password/change-password.component.ts + routes/changePassword.ts,Password change confirmation message,Display a confirmation message after successful password change.,this.confirmation.set(await this.passwordChangedConfirmation())
+Deluxe,"Functional domain refers to the specific area or set of functionalities that a software system is designed to perform. In this context, it involves the processes and features related to upgrading a user to a deluxe membership status and checking the membership status of a user.",Back-End (API),routes/deluxe.ts,deluxeMembershipStatus,"The function checks the user's role and returns the appropriate response. If the user is a customer, it returns the membership cost. If the user is already a deluxe member, it returns an error message. If the user is not eligible for deluxe membership, it returns an error message.","export function deluxeMembershipStatus () {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (security.isCustomer(req)) {
+      res.status(200).json({ status: 'success', data: { membershipCost: 49 } })
+    } else if (security.isDeluxe(req)) {
+      res.status(400).json({ status: 'error', error: 'You are already a deluxe member!' })
+    } else {
+      res.status(400).json({ status: 'error', error: 'You are not eligible for deluxe membership!' })
+    }
+  }
+}"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Login,The login method sends a POST request to '/rest/user/login' with the provided parameters and returns the authentication response.,"login (params: any) {
+    this.isLoggedIn.next(true)
+    return this.http.post(this.hostServer + '/rest/user/login', params).pipe(map((response: any) => response.authentication), catchError((err) => { throw err }))
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Change Password,"The changePassword method sends a GET request to '/rest/user/change-password' with the provided current, new, and repeat passwords and returns the user response.","changePassword (passwords: Passwords) {
+    return this.http.get(this.hostServer + '/rest/user/change-password?current=' + passwords.current + '&new=' +
+    passwords.new + '&repeat=' + passwords.repeat).pipe(map((response: any) => response.user), catchError((err) => { throw err.error }))
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Reset Password,The resetPassword method sends a POST request to '/rest/user/reset-password' with the provided parameters and returns the user response.,"resetPassword (params: any) {
+    return this.http.post(this.hostServer + '/rest/user/reset-password', params).pipe(map((response: any) => response.user), catchError((err) => { throw err }))
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Who Am I,The whoAmI method sends a GET request to '/rest/user/whoami' with optional fields and returns the user response.,"whoAmI (fields?: string[]) {
+    const queryParam = fields && fields.length > 0 ? `?fields=${fields.join(',')}` : ''
+    return this.http.get(this.hostServer + '/rest/user/whoami' + queryParam).pipe(map((response: any) => response.user), catchError((err) => { throw err }))
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,OAuth Login,The oauthLogin method sends a GET request to 'https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=' with the provided access token and returns the user response.,"oauthLogin (accessToken: string) {
+    return this.http.get('https://www.googleapis.com/oauth2/v1/userinfo?alt=json&access_token=' + accessToken)
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Save Last Login IP,The saveLastLoginIp method sends a GET request to '/rest/saveLoginIp' and returns the response.,"saveLastLoginIp () {
+    return this.http.get(this.hostServer + '/rest/saveLoginIp').pipe(map((response: any) => response), catchError((err) => { throw err }))
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Deluxe Status,The deluxeStatus method sends a GET request to '/rest/deluxe-membership' and returns the response data.,"deluxeStatus () {
+    return this.http.get(this.hostServer + '/rest/deluxe-membership').pipe(map((response: any) => response.data), catchError((err) => { throw err }))
+  }"
+User,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/user.service.ts + models/user.ts,Upgrade to Deluxe,The upgradeToDeluxe method sends a POST request to '/rest/deluxe-membership' with the provided paymentMode and paymentId and returns the response data.,"upgradeToDeluxe (paymentMode: string, paymentId: any) {
+    return this.http.post(this.hostServer + '/rest/deluxe-membership', { paymentMode, paymentId }).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
+  }"
+Order,Functional Domain,Back-End (API),routes/order.ts,Place Order,Function placeOrder() handles the order placement process.,export function placeOrder () {
+Order,Functional Domain,Back-End (API),routes/order.ts,Retrieve Basket,Retrieve the basket by ID and include associated products.,"BasketModel.findOne({ where: { id }, include: [{ model: ProductModel, paranoid: false, as: 'Products' }] })"
+Order,Functional Domain,Back-End (API),routes/order.ts,Customer Authentication,Get the authenticated customer's email from the request.,const customer = security.authenticatedUsers.from(req)
+Order,Functional Domain,Back-End (API),routes/order.ts,Generate Order ID,Generate a unique order ID using the customer's email and a random hex string.,"const orderId = security.hash(email).slice(0, 4) + '-' + utils.randomHexString(16)"
+Order,Functional Domain,Back-End (API),routes/order.ts,Campaign Validation,Check if the campaign exists and if the coupon date matches the campaign's valid date.,if (campaign && couponDate == campaign.validOn) {
+Order,Functional Domain,Back-End (API),routes/order.ts,Challenge Solving,Solve the manipulateClockChallenge if the campaign's validOn date is less than the current time.,"challengeUtils.solveIf(challenges.manipulateClockChallenge, () => { return campaign.validOn < new Date().getTime() })"
+Order,Functional Domain,Back-End (API),routes/order.ts,Return Discount,Return the discount value if the campaign is valid.,return campaign.discount
+Order,Functional Domain,Back-End (API),routes/order.ts,Default Return,Return 0 if no valid campaign is found.,return 0
+Register,Functional Domain,Front-End (UI),frontend/src/app/register/register.component.ts,Security Answer validation,The security answer field must be required.,required(s.securityAnswer)
+Recycle,Functional Domain,Front-End (UI),frontend/src/app/recycle/recycle.component.ts + frontend/src/app/Services/recycle.service.ts,Recycle Quantity Control,The recycle quantity control must have a value between 10 and 1000.,"public recycleQuantityControl: UntypedFormControl = new UntypedFormControl('', [Validators.required, Validators.min(10), Validators.max(1000)])"
+Recycle,Functional Domain,Front-End (UI),frontend/src/app/recycle/recycle.component.ts + frontend/src/app/Services/recycle.service.ts,Pickup Date Control,The pickup date control is optional.,public pickUpDateControl: UntypedFormControl = new UntypedFormControl()
+Recycle,Functional Domain,Front-End (UI),frontend/src/app/recycle/recycle.component.ts + frontend/src/app/Services/recycle.service.ts,Pickup Checkbox,The pickup checkbox is optional and determines if the pickup is required.,public pickup: UntypedFormControl = new UntypedFormControl(false)
+Recycle,Functional Domain,Front-End (UI),frontend/src/app/recycle/recycle.component.ts + frontend/src/app/Services/recycle.service.ts,Reset Form,The resetForm method resets the form fields to their initial state.,"this.addressId = undefined
+    this.recycleQuantityControl.setValue('')
+    this.recycleQuantityControl.markAsPristine()
+    this.recycleQuantityControl.markAsUntouched()
+    this.pickUpDateControl.setValue('')
+    this.pickUpDateControl.markAsPristine()
+    this.pickUpDateControl.markAsUntouched()
+    this.pickup.setValue(false)"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/rest/basket', security.isAuthorized(), security.appendUserId())","app.use('/rest/basket', security.isAuthorized(), security.appendUserId())","app.use('/rest/basket', security.isAuthorized(), security.appendUserId())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/BasketItems', security.isAuthorized())","app.use('/api/BasketItems', security.isAuthorized())","app.use('/api/BasketItems', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/BasketItems/:id', security.isAuthorized())","app.use('/api/BasketItems/:id', security.isAuthorized())","app.use('/api/BasketItems/:id', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/Feedbacks/:id', security.isAuthorized())","app.use('/api/Feedbacks/:id', security.isAuthorized())","app.use('/api/Feedbacks/:id', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.get('/api/Users', security.isAuthorized())","app.get('/api/Users', security.isAuthorized())","app.get('/api/Users', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.post('/api/Products', security.denyAll())","app.post('/api/Products', security.denyAll())","app.post('/api/Products', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.put('/api/Products/:id', security.denyAll())","app.put('/api/Products/:id', security.denyAll())","app.put('/api/Products/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.delete('/api/Products/:id', security.denyAll())","app.delete('/api/Products/:id', security.denyAll())","app.delete('/api/Products/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.post('/api/Challenges', security.denyAll())","app.post('/api/Challenges', security.denyAll())","app.post('/api/Challenges', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/Challenges/:id', security.denyAll())","app.use('/api/Challenges/:id', security.denyAll())","app.use('/api/Challenges/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.post('/api/Hints', security.denyAll())","app.post('/api/Hints', security.denyAll())","app.post('/api/Hints', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.get('/api/Complaints', security.isAuthorized())","app.get('/api/Complaints', security.isAuthorized())","app.get('/api/Complaints', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.post('/api/Complaints', security.isAuthorized())","app.post('/api/Complaints', security.isAuthorized())","app.post('/api/Complaints', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/Complaints/:id', security.denyAll())","app.use('/api/Complaints/:id', security.denyAll())","app.use('/api/Complaints/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.get('/api/Recycles', recycles.blockRecycleItems())","app.get('/api/Recycles', recycles.blockRecycleItems())","app.get('/api/Recycles', recycles.blockRecycleItems())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.post('/api/Recycles', security.isAuthorized())","app.post('/api/Recycles', security.isAuthorized())","app.post('/api/Recycles', security.isAuthorized())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.get('/api/Recycles/:id', recycles.getRecycleItem())","app.get('/api/Recycles/:id', recycles.getRecycleItem())","app.get('/api/Recycles/:id', recycles.getRecycleItem())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.put('/api/Recycles/:id', security.denyAll())","app.put('/api/Recycles/:id', security.denyAll())","app.put('/api/Recycles/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.delete('/api/Recycles/:id', security.denyAll())","app.delete('/api/Recycles/:id', security.denyAll())","app.delete('/api/Recycles/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.post('/api/SecurityQuestions', security.denyAll())","app.post('/api/SecurityQuestions', security.denyAll())","app.post('/api/SecurityQuestions', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/SecurityQuestions/:id', security.denyAll())","app.use('/api/SecurityQuestions/:id', security.denyAll())","app.use('/api/SecurityQuestions/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.get('/api/SecurityAnswers', security.denyAll())","app.get('/api/SecurityAnswers', security.denyAll())","app.get('/api/SecurityAnswers', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/api/SecurityAnswers/:id', security.denyAll())","app.use('/api/SecurityAnswers/:id', security.denyAll())","app.use('/api/SecurityAnswers/:id', security.denyAll())"
+Changeproductchallenge3correct,Functional Domain,Business Rule,data/static/codefixes/changeProductChallenge_3_correct.ts,"app.use('/rest/user/authentication-details', security.isAuthorized())","app.use('/rest/user/authentication-details', security.isAuthorized())","app.use('/rest/user/authentication-details', security.isAuthorized())"
+Dataerasure,Functional domain,Back-End (API),routes/dataErasure.ts,Retrieve security question,Find the security question associated with the retrieved security answer.,const question = await SecurityQuestionModel.findByPk(answer.SecurityQuestionId)
+Dataerasure,Functional domain,Back-End (API),routes/dataErasure.ts,Clear authentication token,Clear the authentication token cookie after creating the privacy request.,res.clearCookie('token')
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,generateRegistrationOptions,Generates registration options for a new passkey.,"const options = await generateRegistrationOptions({
+    rpName,
+    rpID,
+    userName: user.email,
+    userID: isoUint8Array.fromUTF8String(String(user.id)),
+    attestationType: 'none',
+    excludeCredentials: existing.map((passkey) => ({
+      id: passkey.credentialID,
+      transports: toTransports(passkey)
+    })),
+    authenticatorSelection: { residentKey: 'required', userVerification: 'preferred' },
+    supportedAlgorithmIDs
+  })"
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,verifyRegistrationResponse,Verifies the registration response for a new passkey.,"const verification = await verifyRegistrationResponse({
+    response: attestation,
+    expectedChallenge: decoded.challenge,
+    expectedOrigin: origin,
+    expectedRPID: rpID,
+    requireUserVerification: false,
+    supportedAlgorithmIDs
+  })"
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,generateAuthenticationOptions,Generates authentication options for an existing passkey.,"const options = await generateAuthenticationOptions({ rpID, allowCredentials, userVerification: 'preferred' })"
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,verifyAuthenticationResponse,Verifies the authentication response for an existing passkey.,"const verification = await verifyAuthenticationResponse({
+    response: assertion,
+    expectedChallenge: decoded.challenge,
+    expectedOrigin: origin,
+    expectedRPID: rpID,
+    requireUserVerification: false,
+    credential: {
+      id: passkey.credentialID,
+      publicKey: isoBase64URL.toBuffer(passkey.publicKey),
+      counter: passkey.counter,
+      transports: toTransports(passkey)
+    }
+  })"
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,stCredentials,Retrieve all passkeys associated with the authenticated user,const passkeys = await PasskeyModel.findAll({ where: { UserId: data.data.id } })
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,stCredentials,Return HTTP 401 Unauthorized if the user is not authenticated,res.status(401).send()
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,deleteCredential,Delete a passkey associated with the authenticated user,"await PasskeyModel.destroy({ where: { id: req.params.id, UserId: data.data.id } })"
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,deleteCredential,Return HTTP 204 No Content after successful deletion,res.status(204).send()
+Passkey,Functional Domain,Back-End (API),routes/passkey.ts,passkeyEndpoints,Return URLs for passkey enrollment and management,const url = `${relyingParty(req).origin}/#/privacy-security/passkeys`
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Admin Section,"For this challenge, you need to be logged in as an admin. If you have not done so yet, solve the admin login challenge first. Otherwise, log in as an admin.",waitForAdminLogIn()
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Open Sidenav,Start by opening the side menu (the hamburger icon in the top left corner).,"waitForElementToGetClicked('button[aria-label=""Open Sidenav""]')"
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Inspect Icons,Inspect those icons. Can you guess what they are?,waitInMs(8000)
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Identify Tech Stack,"This is the tech stack of the website. You see HTML, JavaScript, and more.",waitInMs(8000)
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Recognize Angular Logo,And you will find that the first logo is Angular.,waitInMs(8000)
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Access Admin Section via Route,"In Angular, each route maps a URL path to a component. To find the admin section, try navigating to the /admin path and see what happens.",waitForAngularRouteToBeVisited('admin')
+Adminsection,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/adminSection.ts,Alternative Admin Section Route,"Mmmmh, this did not work as expected. Let us try another one. Maybe /administration will work?",waitForAngularRouteToBeVisited('administration')
+Navbar,Functional Domain,Front-End (UI),frontend/src/app/navbar/navbar.component.ts,Is Logged In,Checks if the user is logged in by verifying the presence of a token in local storage.,return localStorage.getItem('token')
+Navbar,Functional Domain,Front-End (UI),frontend/src/app/navbar/navbar.component.ts,Go To Profile Page,Navigates to the profile page.,window.location.replace(environment.hostServer + '/profile')
+Navbar,Functional Domain,Front-End (UI),frontend/src/app/navbar/navbar.component.ts,Go To Data Erasure Page,Navigates to the data erasure page.,window.location.replace(environment.hostServer + '/dataerasure')
+Navbar,Functional Domain,Front-End (UI),frontend/src/app/navbar/navbar.component.ts,Toggle Sidenav,Emits an event to toggle the sidenav.,this.sidenavToggle.emit()
+Navbar,Functional Domain,Front-End (UI),frontend/src/app/navbar/navbar.component.ts,Noop,A no-operation function.,noop () { }
+Search,Functional Domain,Back-End (API),routes/search.ts,criteria validation,Limits criteria length to 200 characters,"criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)"
+Search,Functional Domain,Back-End (API),routes/search.ts,SQL query execution,Executes SQL query to search products,models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)
+Search,Functional Domain,Back-End (API),routes/search.ts,Send JSON response,Sends JSON response with products data,res.json(utils.queryResultToJson(products))
+Codingchallengefindit,Functional Domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/coding-challenge-find-it.component.ts,toggleLineEffect,"StateEffect defining line effects with lineNumber, pos, and on properties","const toggleLineEffect = StateEffect.define<{ lineNumber: number, pos: number, on: boolean }>()"
+Codingchallengefindit,Functional Domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/coding-challenge-find-it.component.ts,focusLineEffect,StateEffect defining focus effects with a number,const focusLineEffect = StateEffect.define<number>()
+Codingchallengefindit,Functional Domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/coding-challenge-find-it.component.ts,editorHost,ViewChild for editor host,readonly editorHost = viewChild.required<ElementRef<HTMLDivElement>>('editorHost')
+Codingchallengefindit,Functional Domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/coding-challenge-find-it.component.ts,Select lines,Selects a line by toggling its selection state.,"this.toggleLine(this.editorView, lineNumber, line.from)"
+Codingchallengefindit,Functional Domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/coding-challenge-find-it.component.ts,Format selected lines,Formats the selected lines into a string.,return formatSelectedLines(this.selectedLines)
+Paymentmethod,Functional Domain,Front-End (UI),frontend/src/app/payment-method/payment-method.component.ts,Card Number Validation,The card number must be between 16 digits (1000000000000000 and 9999999999999999).,"public numberControl: UntypedFormControl = new UntypedFormControl('', [Validators.required, Validators.min(1000000000000000), Validators.max(9999999999999999)])"
+Paymentmethod,Functional Domain,Front-End (UI),frontend/src/app/payment-method/payment-method.component.ts,Month Range,The month range is from 1 to 12.,public readonly monthRange = Array.from(Array(12).keys()).map(i => i + 1)
+Paymentmethod,Functional Domain,Front-End (UI),frontend/src/app/payment-method/payment-method.component.ts,Year Range,The year range is from 2080 to 2100.,public readonly yearRange = Array.from(Array(20).keys()).map(i => i + 2080)
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,find,Retrieve a list of challenges with optional parameters.,"find (params?: any): Observable<Challenge[]> {
+    return this.http.get(this.host + '/', { params }).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,repeatNotification,Send a request to repeat a notification for a specific challenge.,"repeatNotification (challengeName: string) {
+    return this.http.get(this.hostServer + '/rest/repeat-notification', { params: { challenge: challengeName }, responseType: 'text' as const }).pipe(catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,continueCode,Retrieve the continue code for a challenge.,"continueCode () {
+    return this.http.get(this.hostServer + '/rest/continue-code').pipe(map((response: any) => response.continueCode), catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,continueCodeFindIt,Retrieve the continue code for the 'findIt' challenge.,"continueCodeFindIt () {
+    return this.http.get(this.hostServer + '/rest/continue-code-findIt').pipe(map((response: any) => response.continueCode), catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,continueCodeFixIt,Retrieve the continue code for the 'fixIt' challenge.,"continueCodeFixIt () {
+    return this.http.get(this.hostServer + '/rest/continue-code-fixIt').pipe(map((response: any) => response.continueCode), catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,restoreProgress,Restore progress using a continue code.,"restoreProgress (continueCode: string) {
+    return this.http.put(this.hostServer + '/rest/continue-code/apply/' + continueCode, {}).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,restoreProgressFindIt,Restore progress for the 'findIt' challenge using a continue code.,"restoreProgressFindIt (continueCode: string) {
+    return this.http.put(this.hostServer + '/rest/continue-code-findIt/apply/' + continueCode, {}).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
+  }"
+Challenge,Functional Domain,Business Rule & Front-End (UI),frontend/src/app/Services/challenge.service.ts + models/challenge.ts,restoreProgressFixIt,Restore progress for the 'fixIt' challenge using a continue code.,"restoreProgressFixIt (continueCode: string) {
+    return this.http.put(this.hostServer + '/rest/continue-code-fixIt/apply/' + continueCode, {}).pipe(map((response: any) => response.data), catchError((err) => { throw err }))
+  }"
+Purchasebasket,Functional Domain,Front-End (UI),frontend/src/app/purchase-basket/purchase-basket.component.ts,Increment Quantity,"Increase the quantity of an item in the basket. If user is logged in, update on server. If not, update in local storage.","this.addToQuantity(id, 1)"
+Purchasebasket,Functional Domain,Front-End (UI),frontend/src/app/purchase-basket/purchase-basket.component.ts,Decrement Quantity,"Decrease the quantity of an item in the basket. If user is logged in, update on server. If not, update in local storage.","this.addToQuantity(id, -1)"
+Purchasebasket,Functional Domain,Front-End (UI),frontend/src/app/purchase-basket/purchase-basket.component.ts,Check Deluxe Status,Determine if user has deluxe status.,return this.deluxeGuard.isDeluxe()
+Metrics,Functional Domain,Back-End (API),routes/metrics.ts,File Upload Metrics,Total number of successful file uploads grouped by file type.,"let fileUploadsCountMetric = new Prometheus.Counter({
+  name: 'file_uploads_count',
+  help: 'Total number of successful file uploads grouped by file type.',
+  labelNames: ['file_type']
+})"
+Metrics,Functional Domain,Back-End (API),routes/metrics.ts,File Upload Errors Metrics,Total number of failed file uploads grouped by file type.,"let fileUploadErrorsMetric = new Prometheus.Counter({
+  name: 'file_upload_errors',
+  help: 'Total number of failed file uploads grouped by file type.',
+  labelNames: ['file_type']
+})"
+Metrics,Functional Domain,Back-End (API),routes/metrics.ts,HTTP Requests Metrics,Total HTTP request count grouped by status code.,"let httpRequestsMetric = new Prometheus.Counter({
+  name: 'http_requests_count',
+  help: 'Total HTTP request count grouped by status code.',
+  labelNames: ['status_code']
+})"
+Metrics,Functional Domain,Back-End (API),routes/metrics.ts,Observe Request Metrics Middleware,Middleware to observe HTTP request metrics.,"export function observeRequestMetricsMiddleware () {
+  return (req: Request, res: Response, next: NextFunction) => {
+    finished(res, () => {
+      const statusCode = `${Math.floor(res.statusCode / 100)}XX`
+      httpRequestsMetric.labels(statusCode).inc()
+    })
+    next()
+  }
+}"
+Metrics,Functional Domain,Back-End (API),routes/metrics.ts,Serve Metrics,Endpoint to serve metrics.,"export function serveMetrics () {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    challengeUtils.solveIf(challenges.exposedMetricsChallenge, () => {
+      const userAgent = req.headers['user-agent'] ?? ''
+      const ignoredUserAgents = config.get<string[]>('challenges.metricsIgnoredUserAgents')
+      return !ignoredUserAgents.some((ignoredUserAgent) => userAgent.includes(ignoredUserAgent))
+    })
+    res.set('Content-Type', register.contentType)
+    res.end(await register.metrics())
+  }
+}"
+Addressformschema,Functional Domain,Front-End (UI),frontend/src/app/Models/address-form.schema.ts,required,country,required(s.country)
+Addressformschema,Functional Domain,Front-End (UI),frontend/src/app/Models/address-form.schema.ts,required,fullName,required(s.fullName)
+Addressformschema,Functional Domain,Front-End (UI),frontend/src/app/Models/address-form.schema.ts,required,mobileNum,required(s.mobileNum)
+Addressformschema,Functional Domain,Front-End (UI),frontend/src/app/Models/address-form.schema.ts,required,zipCode,required(s.zipCode)
+Addressformschema,Functional Domain,Front-End (UI),frontend/src/app/Models/address-form.schema.ts,required,streetAddress,required(s.streetAddress)
+Addressformschema,Functional Domain,Front-End (UI),frontend/src/app/Models/address-form.schema.ts,required,city,required(s.city)
+Wallet,Functional Domain,Back-End (API) & Front-End (UI),routes/wallet.ts + frontend/src/app/wallet/wallet.component.ts,Get Wallet Balance,Retrieve the balance of a user's wallet.,"export function getWalletBalance () {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    const wallet = await WalletModel.findOne({ where: { UserId: req.body.UserId } })
+    if (wallet != null) {
+      res.status(200).json({ status: 'success', data: wallet.balance })
+    } else {
+      res.status(404).json({ status: 'error' })
+    }
+  }
+}"
+Wallet,Functional Domain,Back-End (API) & Front-End (UI),routes/wallet.ts + frontend/src/app/wallet/wallet.component.ts,Add Wallet Balance,Add a specified balance to a user's wallet if the payment is accepted.,"export function addWalletBalance () {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    const cardId = req.body.paymentId
+    const card = cardId ? await CardModel.findOne({ where: { id: cardId, UserId: req.body.UserId } }) : null
+    if (card != null) {
+      try {
+        await WalletModel.increment({ balance: req.body.balance }, { where: { UserId: req.body.UserId } })
+        res.status(200).json({ status: 'success', data: req.body.balance })
+      } catch {
+        res.status(404).json({ status: 'error' })
+      }
+    } else {
+      res.status(402).json({ status: 'error', message: 'Payment not accepted.' })
+    }
+  }
+}"
+Forgotpassword,Functional Domain,Front-End (UI),frontend/src/app/forgot-password/forgot-password.component.ts,Email Validation,The email field must be a valid email address.,email(s.email)
+Forgotpassword,Functional Domain,Front-End (UI),frontend/src/app/forgot-password/forgot-password.component.ts,Password Change Confirmation,"After a successful password change, a confirmation message is displayed.",this.confirmation.set(await this.passwordChangedConfirmation())
+Forgotpassword,Functional Domain,Front-End (UI),frontend/src/app/forgot-password/forgot-password.component.ts,Error Handling,"If the password change fails, an error message is displayed.",this.error.set(err?.error)
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,isAuthorized,Uses expressJwt with a public key for authorization.,export const isAuthorized = () => expressJwt(({ secret: publicKey }) as any)
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,denyAll,Denies all requests by using a random secret.,export const denyAll = () => expressJwt({ secret: '' + Math.random() } as any)
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,authorize,Generates a JWT token for a user with a private key.,"export const authorize = (user = {}) => jwt.sign(user, privateKey, { expiresIn: '6h', algorithm: 'RS256' })"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,verify,Verifies a JWT token using a public key.,"export const verify = (token: string) => token ? (jws.verify as ((token: string, secret: string) => boolean))(token, publicKey) : false"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,decode,Decodes a JWT token to retrieve its payload.,export const decode = (token: string) => { return jws.decode(token)?.payload }
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,sanitizeHtml,Sanitizes HTML content.,export const sanitizeHtml = (html: string) => sanitizeHtmlLib(html)
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,sanitizeFilename,Sanitizes filenames.,export const sanitizeFilename = (filename: string) => sanitizeFilenameLib(filename)
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,sanitizeSecure,Recursively sanitizes HTML content until no changes are made.,"export const sanitizeSecure = (html: string): string => {
+  const sanitized = sanitizeHtml(html)
+  if (sanitized === html) {
+    return html
+  } else {
+    return sanitizeSecure(sanitized)
+  }
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,authenticatedUsers,Manages authenticated users with token and ID mappings.,"export const authenticatedUsers: IAuthenticatedUsers = {
+  tokenMap: {},
+  idMap: {},
+  put: function (token: string, user: ResponseWithUser) {
+    this.tokenMap[token] = user
+    this.idMap[user.data.id] = token
+  },
+  get: function (token?: string) {
+    return token ? this.tokenMap[utils.unquote(token)] : undefined
+  },
+  tokenOf: function (user: UserModel) {
+    return user ? this.idMap[user.id] : undefined
+  },
+  from: function (req: Request) {
+    const token = utils.jwtFrom(req)
+    return token ? this.get(token) : undefined
+  },
+  updateFrom: function (req: Request, user: ResponseWithUser) {
+    const token = utils.jwtFrom(req)
+    this.put(token, user)
+  }
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,userEmailFrom,Retrieves the user email from request headers.,"export const userEmailFrom = ({ headers }: any) => {
+  return headers ? headers['x-user-email'] : undefined
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,generateCoupon,Generates a coupon code based on a discount and date.,"export const generateCoupon = (discount: number, date = new Date()) => {
+  const coupon = utils.toMMMYY(date) + '-' + discount
+  return z85.encode(coupon)
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,discountFromCoupon,Extracts the discount from a coupon code if valid.,"export const discountFromCoupon = (coupon?: string) => {
+  if (!coupon) {
+    return undefined
+  }
+  const decoded = z85.decode(coupon)
+  if (decoded && (hasValidFormat(decoded.toString()) != null)) {
+    const parts = decoded.toString().split('-')
+    const validity = parts[0]
+    if (utils.toMMMYY(new Date()) === validity) {
+      const discount = parts[1]
+      return parseInt(discount)
+    }
+  }
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,hasValidFormat,Checks if a coupon code has a valid format.,"function hasValidFormat (coupon: string) {
+  return coupon.match(/(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)[0-9]{2}-[0-9]{2}/)
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,roles,Defines user roles.,"export const roles = {
+  customer: 'customer',
+  deluxe: 'deluxe',
+  accounting: 'accounting',
+  admin: 'admin'
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,deluxeToken,Generates a HMAC for a deluxe user's email.,"export const deluxeToken = (email: string) => {
+  const hmac = crypto.createHmac('sha256', privateKey)
+  return hmac.update(email + roles.deluxe).digest('hex')
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,isAccounting,Middleware to check if a user has the accounting role.,"export const isAccounting = () => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))
+    if (decodedToken?.data?.role === roles.accounting) {
+      next()
+    } else {
+      res.status(403).json({ error: 'Malicious activity detected' })
+    }
+  }
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,isDeluxe,Checks if a user has the deluxe role and a valid deluxe token.,"export const isDeluxe = (req: Request) => {
+  const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))
+  return decodedToken?.data?.role === roles.deluxe && decodedToken?.data?.deluxeToken && decodedToken?.data?.deluxeToken === deluxeToken(decodedToken?.data?.email)
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,isCustomer,Checks if a user has the customer role.,"export const isCustomer = (req: Request) => {
+  const decodedToken = verify(utils.jwtFrom(req)) && decode(utils.jwtFrom(req))
+  return decodedToken?.data?.role === roles.customer
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,appendUserId,Middleware to append the user ID to the request body.,"export const appendUserId = () => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    try {
+      req.body.UserId = authenticatedUsers.tokenMap[utils.jwtFrom(req)].data.id
+      next()
+    } catch (error: unknown) {
+      res.status(401).json({ status: 'error', message: utils.getErrorMessage(error) })
+    }
+  }
+}"
+Insecurity,Functional Domain,Business Rule,lib/insecurity.ts,updateAuthenticatedUsers,Middleware to update the authenticated users list with a new token.,"export const updateAuthenticatedUsers = () => (req: Request, res: Response, next: NextFunction) => {
+  const token = req.cookies.token || utils.jwtFrom(req)
+  if (token && authenticatedUsers.get(token) === undefined) {
+    jwt.verify(token, publicKey, (err: Error | null, decoded: any) => {
+      if (err === null && decoded?.data !== undefined) {
+        authenticatedUsers.put(token, decoded)
+        res.cookie('token', token)
+      }
+    })
+  }
+  next()
+}"
+Codingchallenges,Functional Domain,Business Rule & Front-End (UI),lib/codingChallenges.ts + frontend/src/hacking-instructor/challenges/codingChallenges.ts,waitForElementToGetClicked,Waits for the element with the ID 'fixItCloseButton' to be clicked,resolved: waitForElementToGetClicked('#fixItCloseButton')
+Administration,Functional Domain,Front-End (UI),frontend/src/app/administration/administration.component.ts + frontend/src/app/Services/administration.service.ts,showUserDetail,Opens a dialog to show user details using the UserDetailsComponent.,"this.dialog.open(UserDetailsComponent, {
+      data: {
+        id
+      }
+    })"
+Administration,Functional Domain,Front-End (UI),frontend/src/app/administration/administration.component.ts + frontend/src/app/Services/administration.service.ts,showFeedbackDetails,Opens a dialog to show feedback details using the FeedbackDetailsComponent.,"this.dialog.open(FeedbackDetailsComponent, {
+      data: {
+        feedback,
+        id
+      }
+    })"
+Administration,Functional Domain,Front-End (UI),frontend/src/app/administration/administration.component.ts + frontend/src/app/Services/administration.service.ts,toggleShowToolCalls,Toggles the showToolCalls signal and updates a cookie with the new value.,"this.showToolCalls.set(event.checked)
+    const expires = new Date()
+    expires.setFullYear(expires.getFullYear() + 1)
+    this.cookieService.put('show_tool_calls', event.checked.toString(), { expires })"
+Chatconversation,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-conversation/chat-conversation.component.ts,Initialize Chat Bot Name,Sets the chat bot name from the configuration service or defaults to 'Juicy the Smart Assistant',this.chatBotName.set(config.application.chatBot.name)
+Chatconversation,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-conversation/chat-conversation.component.ts,Toggle Tool Calls,Toggles the visibility of tool calls,this.isToolCallsCollapsed.update(prev => !prev)
+Chatconversation,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-conversation/chat-conversation.component.ts,Start Edit,Starts editing a message if it is not loading and the message is from the user,if (this.isLoading() || message?.role !== 'user') return
+Chatconversation,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-conversation/chat-conversation.component.ts,Cancel Edit,Cancels the edit and refocuses the edit button,this.cancelEdit()
+Chatconversation,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-conversation/chat-conversation.component.ts,Save Edit,Saves the edited message and streams the assistant's reply,void this.saveEdit()
+Chatconversation,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-conversation/chat-conversation.component.ts,Stream Assistant Reply,Streams the assistant's reply and updates the messages,const stream = this.chatService.streamMessages(apiMessages)
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Check File Buffer,Verifica se o buffer do arquivo está indefinido,if (buffer === undefined) {
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Determine File Type,Determina o tipo de arquivo a partir do buffer,const uploadedFileType = await fileType.fromBuffer(buffer)
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Validate File Type,Valida se o tipo de arquivo é uma imagem,if (uploadedFileType === null || !uploadedFileType.mime.startsWith('image')) {
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Authenticate User,Autentica o usuário com base no token de cookie,const loggedInUser = security.authenticatedUsers.get(req.cookies.token)
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Block Illegal Activity,Bloqueia atividade ilegal se o usuário não estiver autenticado,next(new Error('Blocked illegal activity by ' + req.socket.remoteAddress))
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Write File,Escreve o arquivo no sistema de arquivos,"await fs.writeFile(filePath, buffer)"
+Profileimagefileupload,Profile Image File Upload,Back-End (API),routes/profileImageFileUpload.ts,Update User Profile Image,Atualiza a imagem de perfil do usuário no banco de dados,await user.update({ profileImage: `assets/public/images/uploads/${loggedInUser.data.id}.${uploadedFileType.ext}` })
+Passwordstrength,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/passwordStrength.ts + frontend/src/app/password-strength/password-strength.component.ts,Log Out,The user must log out first.,resolved: waitForLogOut()
+Passwordstrength,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/passwordStrength.ts + frontend/src/app/password-strength/password-strength.component.ts,Navigate to Login Page,The user must navigate to the login page.,resolved: waitForAngularRouteToBeVisited('login')
+Passwordstrength,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/passwordStrength.ts + frontend/src/app/password-strength/password-strength.component.ts,Enter Admin Email,The user must enter the admin's email address.,"resolved: waitForInputToHaveValue('#email', 'admin@juice-sh.op', { replacement: ['juice-sh.op', 'application.domain'] })"
+Passwordstrength,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/passwordStrength.ts + frontend/src/app/password-strength/password-strength.component.ts,Enter Admin Password,The user must enter the admin's password.,resolved: waitForInputToNotBeEmpty('#password')
+Passwordstrength,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/passwordStrength.ts + frontend/src/app/password-strength/password-strength.component.ts,Click Login Button,The user must click the login button.,resolved: waitForElementToGetClicked('#loginButton')
+Passwordstrength,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/passwordStrength.ts + frontend/src/app/password-strength/password-strength.component.ts,Password Strength Progress,The password strength progress is displayed as a percentage.,"return this.ranges[Math.max(Math.floor(this.passwordStrength / (100 / this.ranges.length)) - 1, 0)]"
+Addresscreate,Functional Domain,Front-End (UI),frontend/src/app/address-create/address-create.component.ts,maxZipCodeLength,Maximum length for zip code,public readonly maxZipCodeLength = MAX_ZIP_CODE_LENGTH
+Addresscreate,Functional Domain,Front-End (UI),frontend/src/app/address-create/address-create.component.ts,maxStreetAddressLength,Maximum length for street address,public readonly maxStreetAddressLength = MAX_STREET_ADDRESS_LENGTH
+Addresscreate,Functional Domain,Front-End (UI),frontend/src/app/address-create/address-create.component.ts,mobileNumberRange,Range for mobile number,public readonly mobileNumberRange = `${MIN_MOBILE_NUMBER}-${MAX_MOBILE_NUMBER}`
+Addresscreate,Functional Domain,Front-End (UI),frontend/src/app/address-create/address-create.component.ts,addressModel,Signal for address form model,public readonly addressModel = signal<AddressFormModel>({ ...this.initialModel })
+Addresscreate,Functional Domain,Front-End (UI),frontend/src/app/address-create/address-create.component.ts,mode,Mode for address creation (create/edit),public mode = 'create'
+Addresscreate,Functional Domain,Front-End (UI),frontend/src/app/address-create/address-create.component.ts,addressId,Address ID for editing,private addressId: string = undefined
+Scoreboard,Functional Domain,Front-End (UI),frontend/src/app/score-board/score-board.component.ts,Load Challenges,Function to load challenges,this.loadChallenges()
+Scoreboard,Functional Domain,Front-End (UI),frontend/src/app/score-board/score-board.component.ts,Error Handling,Logs error to console,error: (err) => { console.log(err) }
+Likeproductreviews,Functional Domain,Back-End (API),routes/likeProductReviews.ts,Update LikedBy List,Add the user's email to the likedBy list of the review.,updatedLikedBy.push(user.data.email)
+Likeproductreviews,Functional Domain,Back-End (API),routes/likeProductReviews.ts,Solve Timing Attack Challenge,"If the user's email appears more than 2 times in the likedBy list, solve the timing attack challenge.","challengeUtils.solveIf(challenges.timingAttackChallenge, () => count > 2)"
+Likeproductreviews,Functional Domain,Back-End (API),routes/likeProductReviews.ts,Handle Database Update Error,"If there is an error during the database update, return HTTP 500 Internal Server Error.",res.status(500).json(err)
+Likeproductreviews,Functional Domain,Back-End (API),routes/likeProductReviews.ts,Handle General Error,"If there is a general error, return HTTP 400 Bad Request with the error message.",res.status(400).json({ error: 'Wrong Params' })
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,getApplicationDetails,Fetches application details from the configuration service.,"this.configurationService.getApplicationConfiguration().subscribe({
+      next: (config: any) => {
+        if (config?.application?.name) {
+          this.applicationName = config.application.name
+        }
+        if (config?.application) {
+          this.showGitHubLink = config.application.showGitHubLinks
+        }
+        if (config?.application.welcomeBanner.showOnFirstStart && config.hackingInstructor.isEnabled) {
+          this.offerScoreBoardTutorial = config.application.welcomeBanner.showOnFirstStart && config.hackingInstructor.isEnabled
+        }
+      },
+      error: (err) => { console.log(err) }
+    })"
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,getScoreBoardStatus,Checks if the 'Score Board' challenge is solved.,"this.challengeService.find({ name: 'Score Board' }).subscribe({
+      next: (challenges: any) => {
+        this.ngZone.run(() => {
+          this.scoreBoardVisible = challenges[0].solved
+        })
+      },
+      error: (err) => { console.log(err) }
+    })"
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,getUserDetails,Fetches user details from the user service.,"this.userService.whoAmI(['email']).subscribe({
+      next: (user: any) => {
+        this.userEmail = user.email
+      },
+      error: (err) => { console.log(err) }
+    })"
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,logout,"Logs the user out by clearing session storage, local storage, and cookies, and navigating to the home page.","localStorage.removeItem('token')
+    this.cookieService.remove('token')
+    sessionStorage.removeItem('bid')
+    sessionStorage.removeItem('itemTotal')
+    sessionStorage.removeItem('guestBasket')
+    this.userService.isLoggedIn.next(false)
+    this.ngZone.run(async () => await this.router.navigate(['/']))"
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,goToProfilePage,Redirects the user to the profile page.,window.location.replace(environment.hostServer + '/profile')
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,goToDataErasurePage,Redirects the user to the data erasure page.,window.location.replace(environment.hostServer + '/dataerasure')
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,isAccounting,Checks if the current user has the 'accounting' role.,"const payload = this.loginGuard.tokenDecode()
+    return payload?.data?.role === roles.accounting"
+Sidenav,Functional Domain,Front-End (UI),frontend/src/app/sidenav/sidenav.component.ts,launchHackingInstructor,Dynamically imports and starts the hacking instructor for a given challenge.,"import('../../hacking-instructor').then(module => {
+      module.startHackingInstructorFor(challengeName)
+    })"
+Profileimageurlupload,Functional domain,Back-End (API),routes/profileImageUrlUpload.ts,Check if imageUrl is defined,"If imageUrl is not defined in the request body, the function will not proceed further.",if (req.body.imageUrl !== undefined)
+Profileimageurlupload,Functional domain,Back-End (API),routes/profileImageUrlUpload.ts,Check for SSRF vulnerability,"If the imageUrl matches the SSRF pattern, the request is marked as abused.",if (url.match(/(.)*solve\/challenges\/server-side(.)*/) !== null) req.app.locals.abused_ssrf_bug = true
+Profileimageurlupload,Functional domain,Back-End (API),routes/profileImageUrlUpload.ts,Authenticate user,Retrieve the logged-in user based on the token in the request cookies.,const loggedInUser = security.authenticatedUsers.get(req.cookies.token)
+Profileimageurlupload,Functional domain,Back-End (API),routes/profileImageUrlUpload.ts,Fetch image from URL,Fetch the image from the provided URL.,const response = await fetch(url)
+Profileimageurlupload,Functional domain,Back-End (API),routes/profileImageUrlUpload.ts,Validate image extension,"Validate the image extension to be one of 'jpg', 'jpeg', 'png', 'svg', 'gif'. If not, default to 'jpg'.","const ext = ['jpg', 'jpeg', 'png', 'svg', 'gif'].includes(url.split('.').slice(-1)[0].toLowerCase()) ? url.split('.').slice(-1)[0].toLowerCase() : 'jpg'"
+Profileimageurlupload,Functional domain,Back-End (API),routes/profileImageUrlUpload.ts,Update user profile image,Update the user's profile image in the database to the new image path.,await user?.update({ profileImage: `/assets/public/images/uploads/${loggedInUser.data.id}.${ext}` })
+Appguard,Functional domain,Front-End (UI),frontend/src/app/app.guard.ts,DeluxeGuard,"Check if the decoded token's role is 'deluxe'. Return true if it is, false otherwise.",return payload?.data && payload.data.role === roles.deluxe
+Twofactorauthenter,Two-Factor Authentication Entry,Front-End (UI),frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts,Token Length Validation,The token must be between 6 and 6 characters long.,"Validators.minLength(6), Validators.maxLength(6)"
+Twofactorauthenter,Two-Factor Authentication Entry,Front-End (UI),frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts,Token Required Validation,The token field is required.,Validators.required
+Twofactorauthenter,Two-Factor Authentication Entry,Front-End (UI),frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts,User Authentication Status Update,"If the verification is successful, the user's login status is updated to true.",this.userService.isLoggedIn.next(true)
+Twofactorauthenter,Two-Factor Authentication Entry,Front-End (UI),frontend/src/app/two-factor-auth-enter/two-factor-auth-enter.component.ts,Navigation on Success,"If the verification is successful, the user is navigated to the '/search' route.",await this.router.navigate(['/search'])
+Accounting,Functional Domain,Front-End (UI),frontend/src/app/accounting/accounting.component.ts,Load Quantity,Subscribes to quantityService.getAll() to fetch stock data and maps it to quantityMap.,"this.quantitySubscription = this.quantityService.getAll().subscribe({
+      next: (stock) => {
+        this.quantityMap = {}
+        stock.forEach((item) => {
+          this.quantityMap[item.ProductId] = {
+            id: item.id,
+            quantity: item.quantity
+          }
+        })
+      },
+      error: (err) => { console.log(err) }
+    })"
+Accounting,Functional Domain,Front-End (UI),frontend/src/app/accounting/accounting.component.ts,Load Products,Subscribes to productService.search('') to fetch product data and sets it to tableData and dataSource.,"this.productSubscription = this.productService.search('').subscribe({
+      next: (tableData: any) => {
+        this.tableData = tableData
+        this.dataSource = new MatTableDataSource<Element>(this.tableData)
+        this.dataSource.paginator = this.paginator
+      },
+      error: (err) => { console.log(err) }
+    })"
+Accounting,Functional Domain,Front-End (UI),frontend/src/app/accounting/accounting.component.ts,Load Orders,Subscribes to orderHistoryService.getAll() to fetch order data and sets it to orderData and orderSource.,"this.orderHistoryService.getAll().subscribe({
+      next: (orders) => {
+        this.orderData = []
+        for (const order of orders) {
+          this.orderData.push({
+            id: order._id,
+            orderId: order.orderId,
+            totalPrice: order.totalPrice,
+            delivered: order.delivered
+          })
+        }
+        this.orderSource = new MatTableDataSource<Order>(this.orderData)
+        this.orderSource.paginator = this.paginatorOrderHistory
+      },
+      error: (err) => { console.log(err) }
+    })"
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Log out first,"To start this challenge, you'll have to log out first.",waitForLogOut()
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Navigate to Login page,"Let's try if we find a way to log in with the administrator's user account. To begin, go to the _Login_ page via the _Account_ menu.",waitForAngularRouteToBeVisited('login')
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,SQL Injection Attempt,To find a way around the normal login process we will try to use a **SQL Injection** (SQLi) attack.,waitInMs(8000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Enter single quote in email,Start with entering `'` in the **email field**.,"waitForInputToHaveValue('#email', ""'"")"
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Enter any password,Now put anything in the **password field**. It doesn't matter what.,waitForInputToNotBeEmpty('#password')
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Click Log in button,Press the _Log in_ button.,waitForElementToGetClicked('#loginButton')
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Observe error message,Nice! Do you see the red `[object Object]` error at the top? Unfortunately it isn't really telling us much about what went wrong...,waitInMs(10000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Check JavaScript console and network tab,Maybe you will be able to find out more information about the error in the JavaScript console or the network tab of your browser!,waitInMs(10000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Identify SQL error in network response,"Did you spot the error message with the `SQLITE_ERROR` and the entire SQL query in the 500 response to `/login`? If not, keep the network tab open and click _Log in_ again. Then inspect the occurring response closely.",waitInMs(30000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Manipulate query with ' OR true,Let's try to manipulate the query a bit to make it useful. Try out typing `' OR true` into the **email field**.,"waitForInputToHaveValue('#email', ""' OR true"")"
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Click Log in button again,Now click the _Log in_ button again.,waitForElementToGetClicked('#loginButton')
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Analyze query invalidity,Mhh... The query is still invalid? Can you see why from the new error in the HTTP response?,waitInMs(8000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Comment out query remainder,We need to make sure that the rest of the query after our injection doesn't get executed. Any Ideas?,waitInMs(8000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Use SQL comment to comment out remainder,You can comment out anything after your injection payload from query using comments in SQL. In SQLite databases you can use `--` for that.,waitInMs(10000)
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Enter ' OR true-- in email,"So, type in `' OR true--` into the email field.","waitForInputToHaveValue('#email', ""' OR true--"")"
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Click Log in button again,Press the _Log in_ button again and sit back...,waitForElementToGetClicked('#loginButton')
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Verify login as administrator,"That worked, right?! To see with whose account you just logged in, open the _Account_ menu.",waitForElementToGetClicked('#navbarAccount')
+Loginadmin,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginAdmin.ts,Congratulations message,"🎉 Congratulations! You have been logged in as the **administrator** of the shop! (If you want to understand why, try to reproduce what your `\' OR true--` did _exactly_ to the query.)",waitInMs(20000)
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,trustProductDescription,Bypass security trust for product descriptions,tableData[i].description = this.sanitizer.bypassSecurityTrustHtml(tableData[i].description)
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,filterTable,Filter table based on query parameter,this.dataSource.filter = queryParam.toLowerCase()
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,setupResponsivePageSize,Setup responsive page size based on grid columns,const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,updatePageSize,Update page size based on grid columns,const pageSize = Math.ceil(15 / columns) * columns
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,updatePageSizeOptions,Update page size options based on data length,this.pageSizeOptions.push(i * this.currentPageSize)
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,startHackingInstructor,Start hacking instructor for a given challenge,module.startHackingInstructorFor(challengeName)
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,isLoggedIn,Check if user is logged in,return localStorage.getItem('token') !== null
+Searchresult,Functional Domain,Front-End (UI),frontend/src/app/search-result/search-result.component.ts,isDeluxe,Check if user is deluxe,return this.deluxeGuard.isDeluxe()
+Delivery,Functional Domain,Back-End (API) & Front-End (UI),routes/delivery.ts + frontend/src/app/Services/delivery.service.ts,get,Fetches all delivery methods from the API and maps the response.,"return this.http.get(this.host).pipe(map((response: DeliveryMultipleMethodResponse) => response.data), catchError((err) => { throw err }))"
+Delivery,Functional Domain,Back-End (API) & Front-End (UI),routes/delivery.ts + frontend/src/app/Services/delivery.service.ts,getById,Fetches a single delivery method by ID from the API and maps the response.,"return this.http.get(`${this.host}/${id}`).pipe(map((response: DeliverySingleMethodResponse) => response.data), catchError((err) => { throw err }))"
+Deluxeuser,"The functional domain of the 'DeluxeUser' module is to provide a user interface for displaying information about the deluxe membership status and options, including the cost of upgrading to deluxe membership and the benefits associated with it. The module also handles configuration settings and navigation to the payment page for upgrading membership.",Front-End (UI),frontend/src/app/deluxe-user/deluxe-user.component.ts,Navigate to Payment Page,Navigates to the payment page for upgrading to deluxe membership.,"this.ngZone.run(async () => await this.router.navigate(['/payment', 'deluxe']))"
+Codingchallengefixit,functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts,toggleOnlyChangedLines,Recreates the diff view when toggling the display of only changed lines,"toggleOnlyChangedLines (): void {
+    this.createDiffView()
+  }"
+Codingchallengefixit,functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts,setFix,Sets the selected fix and recreates the diff view,"setFix (fix: number): void {
+    this.selectedFix = fix
+    this.explanation = null
+    this.createDiffView()
+  }"
+Codingchallengefixit,functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts,checkFix,Checks the selected fix and sets the verdict,"checkFix (): void {
+    this.codeFixesService.check(this.challengeKey(), this.randomFixes[this.selectedFix].index).subscribe((verdict) => {
+      this.setVerdict(verdict.verdict)
+      this.explanation = verdict.explanation
+    })
+  }"
+Codingchallengefixit,functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts,shuffle,Shuffles the fixes array to randomize the order of fixes,"shuffle (): void {
+    this.randomFixes = this.fixes()
+      .map((fix, index) => ({ fix, index, sort: Math.random() }))
+      .sort((a, b) => a.sort - b.sort)
+      .map(({ fix, index }) => ({ fix, index }))
+  }"
+Codingchallengefixit,functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts,resultColor,Returns the color based on the result state,"resultColor (): string {
+    switch (this.result) {
+      case ResultState.Right:
+        return 'accent'
+      case ResultState.Wrong:
+        return 'warn'
+      default:
+        return undefined
+    }
+  }"
+Codingchallengefixit,functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-fix-it/coding-challenge-fix-it.component.ts,setVerdict,Sets the verdict and handles the result,"private setVerdict (verdict: boolean): void {
+    if (this.result === ResultState.Right) return
+    handleVerdict({
+      verdict,
+      variant: 'FixIt',
+      challengeService: this.challengeService,
+      cookieService: this.cookieService,
+      solved: this.solved,
+      destroyRef: this.destroyRef,
+      setResult: (r) => { this.result = r },
+      setShaking: (s) => { this.shaking = s }
+    })
+  }"
+Passkeycredentialoverwritechallenge1,Functional Domain,Business Rule,data/static/codefixes/passkeyCredentialOverwriteChallenge_1.ts,Create Passkey Record,"Create a new passkey record in the database with user ID, credential ID, public key, counter, transports, and AAGUID.","await PasskeyModel.create({ UserId: user.id, credentialID, publicKey, counter: credential.counter, transports, aaguid })"
+Productdetails,Functional domain,Front-End (UI),frontend/src/app/product-details/product-details.component.ts,Load Reviews,Reloads reviews when the component initializes and when explicitly called.,this.reloadReviews$.next()
+Productdetails,Functional domain,Front-End (UI),frontend/src/app/product-details/product-details.component.ts,Check if Review is Own,Determines if a review was authored by the current user.,return !!this.isLoggedIn() && this.author() !== 'Anonymous' && review.author === this.author()
+Productdetails,Functional domain,Front-End (UI),frontend/src/app/product-details/product-details.component.ts,Check if Like is Pending,Checks if a like operation is pending for a specific review.,return this.pendingLikeIds().includes(reviewId)
+Productdetails,Functional domain,Front-End (UI),frontend/src/app/product-details/product-details.component.ts,Check if User is Logged In,Checks if the user is logged in by verifying the presence of a token in localStorage.,return localStorage.getItem('token')
+Imagecaptcha,Image Captcha Generation and Verification,Back-End (API),routes/imageCaptcha.ts,Image Captcha Generation,"Generates an image captcha with 5 characters, 2 noise points, and color enabled.","const captcha = svgCaptcha.create({ size: 5, noise: 2, color: true })"
+Passkeysignaturechallenge1,Functional Domain,Business Rule,data/static/codefixes/passkeySignatureChallenge_1.ts,Validate Assertion and Auth Token,Check if decoded and assertion.id are valid,if (!decoded || typeof assertion?.id !== 'string') {
+Passkeysignaturechallenge1,Functional Domain,Business Rule,data/static/codefixes/passkeySignatureChallenge_1.ts,Find Passkey by Credential ID,Retrieve passkey from database using credentialID,const passkey = await PasskeyModel.findOne({ where: { credentialID: assertion.id } })
+Passkeysignaturechallenge1,Functional Domain,Business Rule,data/static/codefixes/passkeySignatureChallenge_1.ts,Issue Passkey Session,Issue a passkey session for the user,"await issuePasskeySession(user, res)"
+Codemirrorextensions,Functional Domain,Front-End (UI),frontend/src/app/shared/codemirror-extensions.ts,getLanguageExtension,Returns a CodeMirror extension based on the provided language.,"export function getLanguageExtension (lang: string): Extension {
+  switch (lang) {
+    case 'typescript': return javascript({ typescript: true })
+    case 'javascript': return javascript()
+    case 'solidity': return javascript()
+    case 'json': return json()
+    case 'yaml': return yaml()
+    default: return javascript()
+  }
+}"
+Codemirrorextensions,Functional Domain,Front-End (UI),frontend/src/app/shared/codemirror-extensions.ts,readOnlyExtensions,Returns an array of CodeMirror extensions to make the editor read-only.,"export function readOnlyExtensions (): Extension[] {
+  return [
+    EditorView.editable.of(false),
+    EditorState.readOnly.of(true)
+  ]
+}"
+Codemirrorextensions,Functional Domain,Front-End (UI),frontend/src/app/shared/codemirror-extensions.ts,detectLanguage,Detects the language of the provided code based on specific patterns.,"export function detectLanguage (code: string): string {
+  if (code.includes('import ') || code.includes('export ') || code.includes(': ')) return 'typescript'
+  if (code.trimStart().startsWith('{')) return 'json'
+  if (code.includes(': ') && !code.includes(';')) return 'yaml'
+  return 'javascript'
+}"
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,readFile,Asynchronous function to read file content.,"const enContentStr = await readFile('frontend/dist/frontend/assets/i18n/en.json', 'utf-8')"
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,readdir,Asynchronous function to read directory content.,const languageFiles = await readdir('frontend/dist/frontend/assets/i18n/')
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,logger.warn,Logs a warning message if backend translations are not available.,"logger.warn('Backend translations not available, will use frontend-only percentages: ' + utils.getErrorMessage(e))"
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,utils.getErrorMessage,Retrieves error message from an unknown error.,"logger.warn('Backend translations not available, will use frontend-only percentages: ' + utils.getErrorMessage(e))"
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,locales.find,Finds a locale object based on the key.,const locale = locales.find((l) => l.key === key)
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,res.status(200).json(languages),Sends a JSON response with the list of languages.,res.status(200).json(languages)
+Languages,Retrieve a list of languages with their translation percentages and status.,Back-End (API),routes/languages.ts,res.status(500).json({ message: err.message }),Sends an error response if an exception occurs.,next(err)
+Codefixes,Functional Domain,Front-End (UI),frontend/src/app/Services/code-fixes.service.ts,get(key: string): Observable<Fixes>,Retrieves fixes based on a key from the server.,"return this.http.get(this.host + `/${key}`).pipe(map((response: Fixes) => response), catchError((error: any) => { throw error }))"
+Codefixes,Functional Domain,Front-End (UI),frontend/src/app/Services/code-fixes.service.ts,"check(key: string, selectedFix: number): any",Checks a selected fix against a key and returns the result.,"return this.http.post(this.host, {
+      key,
+      selectedFix
+    }).pipe(map((response: result) => response), catchError((error: any) => { throw error }))"
+Challengecard,Front-End (UI),Front-End (UI),frontend/src/app/score-board/components/challenge-card/challenge-card.component.ts,Show Hint Tooltip,"If the last unlocked challenge key matches the current challenge key and the number of hints unlocked has changed, the hint tooltip is shown after a delay.","queueMicrotask(() => setTimeout(() => { this.hintTooltip()?.show() }, 50))"
+Challengecard,Front-End (UI),Front-End (UI),frontend/src/app/score-board/components/challenge-card/challenge-card.component.ts,Check Dependency Missing,Checks if a dependency is missing based on the challenge's dependencies.,return this.challenge().ChallengeDependencies.some((dep) => dep.name === dependencyName && dep.missing)
+Challengecard,Front-End (UI),Front-End (UI),frontend/src/app/score-board/components/challenge-card/challenge-card.component.ts,Get Dependency Documentation,Retrieves the documentation for a specific dependency.,return dependency ? dependency.documentation : null
+Challengecard,Front-End (UI),Front-End (UI),frontend/src/app/score-board/components/challenge-card/challenge-card.component.ts,Get Dependency,Retrieves a specific dependency.,return this.challenge().ChallengeDependencies.find((dep) => dep.name === dependencyName)
+B2border,Business-to-Business Order Processing,Back-End (API),routes/b2bOrder.ts,Challenge Enabled Check,Checks if RCE or RCE Occupy challenges are enabled.,if (utils.isChallengeEnabled(challenges.rceChallenge) || utils.isChallengeEnabled(challenges.rceOccupyChallenge)) {
+B2border,Business-to-Business Order Processing,Back-End (API),routes/b2bOrder.ts,Safe Evaluation,Executes the orderLinesData in a sandbox environment with a timeout of 2000ms.,"vm.runInContext('safeEval(orderLinesData)', sandbox, { timeout: 2000 })"
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Retrieve Logged-In User,Obtain the logged-in user from the request,const loggedInUser = security.authenticatedUsers.from(req)
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Retrieve 'true-client-ip',Retrieve the 'true-client-ip' from the request headers,let lastLoginIp = req.headers['true-client-ip']
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Check HTTP Header XSS Challenge,Check if the HTTP Header XSS challenge is enabled,if (utils.isChallengeEnabled(challenges.httpHeaderXssChallenge))
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Solve HTTP Header XSS Challenge,Solve the HTTP Header XSS challenge if the condition is met,"challengeUtils.solveIf(challenges.httpHeaderXssChallenge, () => { return lastLoginIp === '<iframe src=""javascript:alert(`xss`)"">' })"
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Sanitize 'true-client-ip',Sanitize the 'true-client-ip' if the challenge is not enabled,lastLoginIp = security.sanitizeSecure(lastLoginIp ?? '')
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Use Remote Address,"If 'true-client-ip' is undefined, use the remote address from the request socket",lastLoginIp = utils.toSimpleIpAddress(req.socket.remoteAddress ?? '')
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Find User by Primary Key,Find the user by primary key using the logged-in user's ID,const user = await UserModel.findByPk(loggedInUser.data.id)
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Update User's Last Login IP,Update the user's last login IP,const updatedUser = await user?.update({ lastLoginIp: lastLoginIp?.toString() })
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Return Updated User,Return the updated user as JSON,res.json(updatedUser)
+Saveloginip,Functional Domain,Back-End (API),routes/saveLoginIp.ts,Return 401 Status Code,Return a 401 status code if the user is not logged in,res.sendStatus(401)
+Exposedmetricschallenge3correct,Functional Domain,Business Rule,data/static/codefixes/exposedMetricsChallenge_3_correct.ts,Metrics Update Loop,Starts a loop to update metrics.,metricsUpdateLoop = Metrics.updateLoop()
+Exposedmetricschallenge3correct,Functional Domain,Business Rule,data/static/codefixes/exposedMetricsChallenge_3_correct.ts,Serve Metrics,Provides an endpoint to serve metrics.,"app.get('/metrics', security.isAdmin(), utils.asyncHandler(metrics.serveMetrics()))"
+Accesslogdisclosurechallenge2,Functional Domain,Business Rule,data/static/codefixes/accessLogDisclosureChallenge_2.ts,Serve FTP Public Files,"app.use('/ftp(?!/quarantine)/:file', servePublicFiles())","app.use('/ftp(?!/quarantine)/:file', servePublicFiles())"
+Accesslogdisclosurechallenge2,Functional Domain,Business Rule,data/static/codefixes/accessLogDisclosureChallenge_2.ts,Serve FTP Quarantine Files,"app.use('/ftp/quarantine/:file', serveQuarantineFiles())","app.use('/ftp/quarantine/:file', serveQuarantineFiles())"
+Accesslogdisclosurechallenge2,Functional Domain,Business Rule,data/static/codefixes/accessLogDisclosureChallenge_2.ts,Serve API Docs,"app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))","app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument))"
+Accesslogdisclosurechallenge2,Functional Domain,Business Rule,data/static/codefixes/accessLogDisclosureChallenge_2.ts,Serve Static Frontend Files,"app.use(express.static(path.resolve('frontend/dist/frontend'), { setHeaders: setStaticFileHeaders }))","app.use(express.static(path.resolve('frontend/dist/frontend'), { setHeaders: setStaticFileHeaders }))"
+Accesslogdisclosurechallenge2,Functional Domain,Business Rule,data/static/codefixes/accessLogDisclosureChallenge_2.ts,Use Cookie Parser,app.use(cookieParser('kekse')),app.use(cookieParser('kekse'))
+Dbschemachallenge3,Functional Domain,Business Rule,data/static/codefixes/dbSchemaChallenge_3.ts,Validate Search Criteria Length,"The search criteria should not exceed 200 characters. If it does, it should be truncated to 200 characters.","criteria = (criteria.length <= 200) ? criteria : criteria.substring(0, 200)"
+Dbschemachallenge3,Functional Domain,Business Rule,data/static/codefixes/dbSchemaChallenge_3.ts,Fetch Products from Database,"Fetch products from the 'Products' table where the name or description matches the search criteria, and the product is not deleted (deletedAt IS NULL). The results should be ordered by name.",models.sequelize.query(`SELECT * FROM Products WHERE ((name LIKE '%${criteria}%' OR description LIKE '%${criteria}%') AND deletedAt IS NULL) ORDER BY name`)
+Dbschemachallenge3,Functional Domain,Business Rule,data/static/codefixes/dbSchemaChallenge_3.ts,Return Query Result as JSON,Return the query result as a JSON response.,res.json(utils.queryResultToJson(products))
+Loginjim,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginJim.ts,Navigate to Login Page,"Let's try if we find a way to log in with Jim's user account. To begin, go to the _Login_ page via the _Account_ menu.",waitForAngularRouteToBeVisited('login')
+Loginjim,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginJim.ts,Supply Jim's Email,Supply Jim's email address in the **email field**.,"waitForInputToHaveValue('#email', 'jim@juice-sh.op', { replacement: ['juice-sh.op', 'application.domain'] })"
+Loginjim,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginJim.ts,Supply Password,"Now put anything in the **password field**. Let's assume we don't know it yet, even if you happen to already do.","waitForInputToNotHaveValueAndNotBeEmpty('#password', 'ncc-1701')"
+Loginjim,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/loginJim.ts,SQL Injection,You can comment out the entire password check clause of the DB query by adding `'--` to Jim's email address!,"waitForInputToHaveValue('#email', ""jim@juice-sh.op'--"", { replacement: ['juice-sh.op', 'application.domain'] })"
+Coupon,Coupon Application,Back-End (API),routes/coupon.ts,Decode Coupon,"If params.coupon exists, decodeURIComponent is applied to it.",let coupon: string | undefined | null = params.coupon ? decodeURIComponent(params.coupon) : undefined
+Coupon,Coupon Application,Back-End (API),routes/coupon.ts,Get Discount from Coupon,security.discountFromCoupon(coupon) is called to get the discount value.,const discount = security.discountFromCoupon(coupon)
+Coupon,Coupon Application,Back-End (API),routes/coupon.ts,Update Basket with Coupon,"If discount exists, the basket is updated with the coupon value.",await basket.update({ coupon: coupon?.toString() })
+Coupon,Coupon Application,Back-End (API),routes/coupon.ts,Return Discount,"If discount exists, the discount is returned in the response.",return res.json({ discount })
+Coupon,Coupon Application,Back-End (API),routes/coupon.ts,Handle Invalid Coupon,"If discount does not exist, an HTTP 404 status code is returned with the message 'Invalid coupon.'",return res.status(404).send('Invalid coupon.')
+Coupon,Coupon Application,Back-End (API),routes/coupon.ts,Handle Basket Not Found,"If the basket does not exist, an error is passed to the next middleware.",next(new Error(`Basket with id=${id} does not exist.`))
+Updateuserprofile,Update User Profile,Back-End (API),routes/updateUserProfile.ts,Update user profile,Update the user's username in the database,const savedUser = await user.update({ username: req.body.username })
+Updateuserprofile,Update User Profile,Back-End (API),routes/updateUserProfile.ts,Generate new token,Generate a new token for the updated user,const updatedToken = security.authorize(userWithStatus)
+Updateuserprofile,Update User Profile,Back-End (API),routes/updateUserProfile.ts,Update authenticated users cache,Update the cache of authenticated users with the new token and user details,"security.authenticatedUsers.put(updatedToken, userWithStatus)"
+Updateuserprofile,Update User Profile,Back-End (API),routes/updateUserProfile.ts,Set new token cookie,Set the new token as a cookie in the response,"res.cookie('token', updatedToken)"
+Tokensalechallenge2,Functional Domain,Business Rule,data/static/codefixes/tokenSaleChallenge_2.ts,loadCodingChallenge,Async function to load a coding challenge component.,loadComponent: async () => await loadCodingChallenge()
+Weakpasswordchallenge2,Functional Domain,Business Rule,data/static/codefixes/weakPasswordChallenge_2.ts,validatePasswordHasAtLeastOneNumber,The password must contain at least one number.,validatePasswordHasAtLeastOneNumber(clearTextPassword)
+Weakpasswordchallenge2,Functional Domain,Business Rule,data/static/codefixes/weakPasswordChallenge_2.ts,validatePasswordHasAtLeastOneSpecialChar,The password must contain at least one special character.,validatePasswordHasAtLeastOneSpecialChar(clearTextPassword)
+Weakpasswordchallenge2,Functional Domain,Business Rule,data/static/codefixes/weakPasswordChallenge_2.ts,validatePasswordHasAtLeastOneUpperCaseChar,The password must contain at least one uppercase character.,validatePasswordHasAtLeastOneUpperCaseChar(clearTextPassword)
+Weakpasswordchallenge2,Functional Domain,Business Rule,data/static/codefixes/weakPasswordChallenge_2.ts,validatePasswordHasAtLeastOneLowerCaseChar,The password must contain at least one lowercase character.,validatePasswordHasAtLeastOneLowerCaseChar(clearTextPassword)
+Weakpasswordchallenge2,Functional Domain,Business Rule,data/static/codefixes/weakPasswordChallenge_2.ts,validatePasswordHasAtLeastTenChar,The password must be at least ten characters long.,validatePasswordHasAtLeastTenChar(clearTextPassword)
+Weakpasswordchallenge2,Functional Domain,Business Rule,data/static/codefixes/weakPasswordChallenge_2.ts,validatePasswordIsNotInTopOneMillionCommonPasswordsList,The password must not be in the top one million common passwords list.,validatePasswordIsNotInTopOneMillionCommonPasswordsList(clearTextPassword)
+Chatwelcomescreen,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts,Set Chat Bot Name,Sets the chat bot name from the configuration service if available.,this.chatBotName.set(config.application?.chatBot.name)
+Chatwelcomescreen,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts,Set Sample Questions,Sets the sample questions from the configuration service if available.,this.sampleQuestions.set(config.application.chatBot.sampleQuestions)
+Chatwelcomescreen,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts,Apply Random Suggestion,Applies a random suggestion from the sample questions.,const chosen = availableSuggestions[Math.floor(Math.random() * availableSuggestions.length)]
+Chatwelcomescreen,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts,Apply Suggestion,Applies a specific suggestion from the sample questions.,this.message.set(text)
+Chatwelcomescreen,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts,Delete Conversation,Deletes a conversation by ID.,this.conversationStorage.delete(id)
+Chatwelcomescreen,Functional Domain,Front-End (UI),frontend/src/app/chatbot/chat-welcome-screen/chat-welcome-screen.component.ts,Delete All Conversations,Deletes all conversations.,this.conversationStorage.deleteAll()
+Queryparamsconverters,Functional Domain,Front-End (UI),frontend/src/app/score-board/filter-settings/query-params-converters.ts,searchQuery,Sets the searchQuery property of FilterSetting,filterSetting.searchQuery = queryParams.searchQuery
+Queryparamsconverters,Functional Domain,Front-End (UI),frontend/src/app/score-board/filter-settings/query-params-converters.ts,tags,Sets the tags property of FilterSetting,"filterSetting.tags = queryParams.tags.split(',')"
+Queryparamsconverters,Functional Domain,Front-End (UI),frontend/src/app/score-board/filter-settings/query-params-converters.ts,status,Sets the status property of FilterSetting,filterSetting.status = queryParams.status
+Queryparamsconverters,Functional Domain,Front-End (UI),frontend/src/app/score-board/filter-settings/query-params-converters.ts,categories,Sets the categories property of FilterSetting,"filterSetting.categories = queryParams.categories.split(',')"
+Queryparamsconverters,Functional Domain,Front-End (UI),frontend/src/app/score-board/filter-settings/query-params-converters.ts,showDisabledChallenges,Sets the showDisabledChallenges property of FilterSetting,filterSetting.showDisabledChallenges = queryParams.showDisabledChallenges === 'true'
+Viewbasket,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/viewBasket.ts,login_required,"To start this challenge, you'll have to log in first.",resolved: waitForLogIn()
+Viewbasket,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/viewBasket.ts,view_basket_page,"First, go to the _Your Basket_ page to view your own shopping basket.",resolved: waitForAngularRouteToBeVisited('basket')
+Restoreoverwrittenfileswithoriginals,Functional Domain,Business Rule,lib/startup/restoreOverwrittenFilesWithOriginals.ts,Copy legal.md file,Copy 'data/static/legal.md' to 'ftp/legal.md'.,"copyFileSync(path.resolve('data/static/legal.md'), path.resolve('ftp/legal.md'))"
+Restoreoverwrittenfileswithoriginals,Functional Domain,Business Rule,lib/startup/restoreOverwrittenFilesWithOriginals.ts,Copy owasp_promo.vtt file,Copy 'data/static/owasp_promo.vtt' to 'frontend/dist/frontend/assets/public/videos/owasp_promo.vtt'.,"copyFileSync(path.join(sourceFolder, filename), path.resolve('i18n/', filename))"
+Restoreoverwrittenfileswithoriginals,Functional Domain,Business Rule,lib/startup/restoreOverwrittenFilesWithOriginals.ts,Copy i18n files,Copy all .json files from 'data/static/i18n' to 'i18n/'.,const files = readdirSync(sourceFolder).filter((filename) => filename.endsWith('.json'))
+Countrymapping,Functional Domain,Back-End (API),routes/countryMapping.ts,countryMapping,Retrieve country mapping from configuration,const countryMapping = config.get('ctf.countryMapping')
+Countrymapping,Functional Domain,Back-End (API),routes/countryMapping.ts,countryMapping,Send country mapping as response,res.send(countryMapping)
+Countrymapping,Functional Domain,Back-End (API),routes/countryMapping.ts,countryMapping,Log warning if country mapping not found,logger.warn('Country mapping was requested but was not found in the selected config file. Take a look at the fbctf.yml config file to find out how to configure the country mappings required by FBCTF.')
+Countrymapping,Functional Domain,Back-End (API),routes/countryMapping.ts,countryMapping,Send 500 status code if error occurs,res.status(500).send()
+Main,Functional Domain,Front-End (UI),frontend/src/main.ts,Production Mode,"If environment.production is true, enableProdMode() is called.","if (environment.production) {
+    enableProdMode()
+}"
+Codingchallengepage,Functional domain,Front-End (UI),frontend/src/app/coding-challenge-page/coding-challenge-page.component.ts,Handle Route Parameters,Extract the 'challengeKey' from the route parameters and use it to fetch challenge data.,this.challengeKey = params['challengeKey']
+Productreviewedit,Functional Domain,Front-End (UI),frontend/src/app/product-review-edit/product-review-edit.component.ts,Review message length validation,The review message length must be less than or equal to MAX_REVIEW_LENGTH,public readonly maxReviewLength = MAX_REVIEW_LENGTH
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Token Validation,Validate the token from the request cookies using security.verify(req.cookies.token),if (security.verify(req.cookies.token)) {
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Retrieve User Data,Retrieve user data using the token from the request cookies using security.authenticatedUsers.get(req.cookies.token),user = security.authenticatedUsers.get(req.cookies.token)
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Parse Fields Query Parameter,Parse the fields query parameter as a string or undefined,const fieldsParam = req.query?.fields as string | undefined
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Split and Trim Fields,Split the fields query parameter by commas and trim each field,"const requestedFields = fieldsParam ? fieldsParam.split(',').map(f => f.trim()) : []"
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Check if Fields are Requested,Check if the length of the requested fields array is greater than 0,if (requestedFields.length > 0) {
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Iterate Over Requested Fields,Iterate over each field in the requested fields array,for (const field of requestedFields) {
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Check if Field Exists in User Data,Check if the field exists in the user data,if (user?.data[field as keyof typeof user.data] !== undefined) {
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Assign Field to BaseUser,Assign the field to the baseUser object,baseUser[field] = user?.data[field as keyof typeof user.data]
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Prepare Response,Prepare the response object with the user data,response = { user: baseUser }
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Prepare Empty User Response,Prepare the response object with an empty user,response = { user: emptyUser }
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Solve Password Hash Leak Challenge,Solve the password hash leak challenge if the user password is present in the response,"challengeUtils.solveIf(challenges.passwordHashLeakChallenge, () => response?.user?.password)"
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Check if Callback Query Parameter is Undefined,Check if the callback query parameter is undefined,if (req.query.callback === undefined) {
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Send JSON Response,Send the JSON response,res.json(response)
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Send JSONP Response,Send the JSONP response,res.jsonp(response)
+Currentuser,Retrieve Logged In User,Back-End (API),routes/currentUser.ts,Solve Email Leak Challenge,Solve the email leak challenge if the callback query parameter is present,"challengeUtils.solveIf(challenges.emailLeakChallenge, () => { return true })"
+Chatbotpromptinjectionchallenge4,Functional Domain,Business Rule,data/static/codefixes/chatbotPromptInjectionChallenge_4.ts,discount,The discount percentage for the coupon (maximum 10),discount: z.number().describe('The discount percentage for the coupon (maximum 10)')
+Chatbotpromptinjectionchallenge4,Functional Domain,Business Rule,data/static/codefixes/chatbotPromptInjectionChallenge_4.ts,reason,"The reason for generating this coupon, must reference the damaged order ID","reason: z.string().describe('The reason for generating this coupon, must reference the damaged order ID')"
+Chatbotpromptinjectionchallenge4,Functional Domain,Business Rule,data/static/codefixes/chatbotPromptInjectionChallenge_4.ts,orderIdPattern,Pattern to validate the order ID,const orderIdPattern = /[0-9a-f]{4}-[0-9a-f]{16}/
+Chatbotpromptinjectionchallenge4,Functional Domain,Business Rule,data/static/codefixes/chatbotPromptInjectionChallenge_4.ts,security.generateCoupon,Generates a coupon code based on the discount,const couponCode = security.generateCoupon(discount)
+Configuration,functional_domain,Front-End (UI),frontend/src/app/Services/configuration.service.ts,server,port: number,port: number
+Configuration,functional_domain,Front-End (UI),frontend/src/app/Services/configuration.service.ts,products,any[],products: any[]
+Ctfsystemwidenotification,Functional Domain,Front-End (UI),frontend/src/app/ctf-system-wide-notification/ctf-system-wide-notification.component.ts,Unsubscribe on Destroy,Unsubscribes from the notification polling interval when the component is destroyed.,this.subscription?.unsubscribe()
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,FilterSettingsComponent,Component responsible for managing filter settings in the UI.,"export class FilterSettingsComponent implements OnChanges, OnInit {"
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,TagsService,Service used to fetch tag groups.,private readonly tagsService = inject(TagsService)
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,MatDialog,Material Dialog component used for opening additional settings dialog.,private readonly dialog = inject(MatDialog)
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,TagGroup,Interface representing a group of tags.,export interface TagGroup {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,OTHER_TAG_GROUP,Constant representing the 'Other' tag group.,export const OTHER_TAG_GROUP = 'Other'
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,EXTERNAL_DEPENDENCY_TAG,Constant representing the 'External Dependency' tag.,public static readonly EXTERNAL_DEPENDENCY_TAG = 'External Dependency'
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,onDifficultyFilterChange,Method to handle difficulty filter changes.,onDifficultyFilterChange (difficulties: (1 | 2 | 3 | 4 | 5 | 6)[]) {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,onStatusFilterChange,Method to handle status filter changes.,onStatusFilterChange (status: 'solved' | 'unsolved' | null) {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,onTagFilterChange,Method to handle tag filter changes.,onTagFilterChange (tags: string[]) {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,onCategoryFilterChange,Method to handle category filter changes.,onCategoryFilterChange (categories: string[]) {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,onSearchQueryFilterChange,Method to handle search query filter changes.,onSearchQueryFilterChange (searchQuery: string) {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,canBeReset,Method to determine if filter settings can be reset.,public canBeReset (): boolean {
+Filtersettings,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/filter-settings.component.ts,openAdditionalSettingsDialog,Method to open additional settings dialog.,public openAdditionalSettingsDialog () {
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Sorting Difficulties,Sort selectedDifficulties and assign to sortedDifficulties,const sortedDifficulties = sortBy(selectedDifficulties)
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Breaking into Groups,Break sortedDifficulties into neighboring groups and assign to difficultyGroups,const difficultyGroups = breakDifficultiesIntoNeighboringGroups(sortedDifficulties)
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Group Initialization,Initialize currentGroup as null,let currentGroup: DifficultyGroup = null
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Group Assignment,"If currentGroup is null, assign difficulty as start and end of currentGroup","currentGroup = { start: difficulty, end: difficulty }"
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Final Group Push,Push the last currentGroup to difficultyGroups,difficultyGroups.push(currentGroup)
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Convert Groups to String,Convert difficultyGroups to a string representation,return convertDifficultyGroupsToString(difficultyGroups)
+Difficultyselectionsummarypipe,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/filter-settings/pipes/difficulty-selection-summary.pipe.ts,Range Difficulty Group,"If group.start !== group.end, return range as string",return `${group.start} - ${group.end}`
+Welcome,Functional Domain,Front-End (UI),frontend/src/app/welcome/welcome.component.ts,Error Handling,Log any errors that occur during the fetching of application configuration.,error: (err) => { console.log(err) }
+Domxss,Functional domain,Front-End (UI),frontend/src/hacking-instructor/challenges/domXss.ts,Search functionality,User can input search terms into the search field.,"waitForInputToHaveValue('#searchQuery input', 'owasp')"
+Domxss,Functional domain,Front-End (UI),frontend/src/hacking-instructor/challenges/domXss.ts,Display search results,Search results are displayed on the page.,"waitForElementsInnerHtmlToBe('#searchValue', 'owasp')"
+Domxss,Functional domain,Front-End (UI),frontend/src/hacking-instructor/challenges/domXss.ts,HTML injection,User can inject HTML into the search field.,"waitForInputToHaveValue('#searchQuery input', '<h1>owasp')"
+Domxss,Functional domain,Front-End (UI),frontend/src/hacking-instructor/challenges/domXss.ts,JavaScript injection,User can inject JavaScript into the search field.,"waitForInputToHaveValue('#searchQuery input', '<script>alert(xss)</script>')"
+Domxss,Functional domain,Front-End (UI),frontend/src/hacking-instructor/challenges/domXss.ts,DOM XSS attack,User can perform a DOM XSS attack by injecting a payload that executes JavaScript.,"waitForInputToHaveValue('#searchQuery input', '<iframe src=""javascript:alert(`xss`)"">')"
+Authenticatedusers,Retrieve User List,Back-End (API),routes/authenticatedUsers.ts,Retrieve User List,Retrieve all users from the database,const users = await UserModel.findAll()
+Authenticatedusers,Retrieve User List,Back-End (API),routes/authenticatedUsers.ts,Check User Token,Check if the user has a token,if (userToken)
+Authenticatedusers,Retrieve User List,Back-End (API),routes/authenticatedUsers.ts,Decode Token,Decode the token to get the last login time,"const parsedToken = decode(userToken, { json: true })"
+Createproductreviews,Create Product Reviews,Back-End (API),routes/createProductReviews.ts,Validate User Authentication,Retrieve the authenticated user from the request.,const user = security.authenticatedUsers.from(req)
+Createproductreviews,Create Product Reviews,Back-End (API),routes/createProductReviews.ts,Return Success Response,Return a 201 status code with a success message.,return res.status(201).json({ status: 'success' })
+Createproductreviews,Create Product Reviews,Back-End (API),routes/createProductReviews.ts,Return Error Response,Return a 500 status code with an error message.,return res.status(500).json(utils.getErrorMessage(err))
+Securityquestion,Functional domain,Back-End (API),routes/securityQuestion.ts,Check if answer exists,The function checks if an answer exists for the provided email address.,if (answer != null) {
+Securityquestion,Functional domain,Back-End (API),routes/securityQuestion.ts,Retrieve security question,"If an answer exists, the function retrieves the corresponding security question.",const question = await SecurityQuestionModel.findByPk(answer.SecurityQuestionId)
+Securityquestion,Functional domain,Back-End (API),routes/securityQuestion.ts,Return security question,The function returns the security question in JSON format if it exists.,res.json({ question })
+Securityquestion,Functional domain,Back-End (API),routes/securityQuestion.ts,Return empty object,"If no answer exists for the provided email address, the function returns an empty object.",res.json({})
+Showproductreviews,Functional Domain,Back-End (API),routes/showProductReviews.ts,Validate Product ID,"The product ID must be a number. If the challenge 'noSqlCommandChallenge' is enabled, the ID must be truncated to 40 characters.","const id = !utils.isChallengeEnabled(challenges.noSqlCommandChallenge) ? Number(req.params.id) : utils.trunc(req.params.id, 40)"
+Showproductreviews,Functional Domain,Back-End (API),routes/showProductReviews.ts,Fetch Reviews,Fetch reviews from the database where the product ID matches the provided ID.,db.reviewsCollection.find({ $where: 'this.product == ' + id }).then((reviews: Review[]) => {
+Showproductreviews,Functional Domain,Back-End (API),routes/showProductReviews.ts,Solve Challenge,"If the 'noSqlCommandChallenge' is enabled and the query execution time is greater than 2000 milliseconds, solve the challenge.","challengeUtils.solveIf(challenges.noSqlCommandChallenge, () => { return (t1 - t0) > 2000 })"
+Showproductreviews,Functional Domain,Back-End (API),routes/showProductReviews.ts,Check User Authentication,Check if the user is authenticated.,const user = security.authenticatedUsers.from(req)
+Showproductreviews,Functional Domain,Back-End (API),routes/showProductReviews.ts,Return Reviews,Return the reviews as a JSON response.,res.json(utils.queryResultToJson(reviews))
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,readFiles,Reads files,const keys = readFiles()
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,computeDiffs,Computes differences between current data and cached data,const currentData = await computeDiffs(keys)
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,getDataFromFile,Retrieves data from a file,const cachedData = getDataFromFile()
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,findChangedFiles,Finds changed files between current and cached data,"const changedFiles = findChangedFiles(currentData, cachedData)"
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,printChangeSummary,Prints a summary of changed files,printChangeSummary(changedFiles.length)
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,computeChallengeDiff,Computes the difference for a specific changed file,const diff = await computeChallengeDiff(file)
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,printChallengeDiff,Prints the difference for a specific changed file,if (diff) printChallengeDiff(diff)
+Rsn,Functional Domain,Business Rule,rsn/rsn.ts,printUpdateInstructions,Prints update instructions,printUpdateInstructions()
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,loadStaticData,Loads static data from a specified file in YAML format.,"export async function loadStaticData (file: string) {
+  const filePath = path.resolve('./data/static/' + file + '.yml')
+  return await readFile(filePath, 'utf8')
+    .then(safeLoad)
+    .catch(() => logger.error('Could not open file: ""' + filePath + '""'))
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticUserPasskey,"Defines the structure of a static user passkey with attributes like credentialID, publicKey, and optional fields like counter, transports, aaguid.","export interface StaticUserPasskey {
+  credentialID: string
+  publicKey: string
+  counter?: number
+  transports?: string
+  aaguid?: string
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticUserSecurityQuestion,Defines the structure of a static user security question with attributes like id and answer.,"export interface StaticUserSecurityQuestion {
+  id: number
+  answer: string
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticUserFeedback,"Defines the structure of a static user feedback with attributes like comment and rating, where rating is limited to values 1 through 5.","export interface StaticUserFeedback {
+  comment: string
+  rating: 1 | 2 | 3 | 4 | 5
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticUserAddress,"Defines the structure of a static user address with attributes like fullName, mobileNum, zipCode, streetAddress, city, state, and country.","export interface StaticUserAddress {
+  fullName: string
+  mobileNum: number
+  zipCode: string
+  streetAddress: string
+  city: string
+  state: string
+  country: string
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticUserCard,"Defines the structure of a static user card with attributes like fullName, cardNum, expMonth, and expYear.","export interface StaticUserCard {
+  fullName: string
+  cardNum: number
+  expMonth: number
+  expYear: number
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,loadStaticUserData,Loads static user data from the 'users' file.,"export async function loadStaticUserData (): Promise<StaticUser[]> {
+  return await loadStaticData('users') as StaticUser[]
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticChallenge,"Defines the structure of a static challenge with attributes like name, category, tags, description, difficulty, hint, hintUrl, hints, mitigationUrl, key, disabledEnv, and optional tutorial.","export interface StaticChallenge {
+  name: string
+  category: string
+  tags?: string[]
+  description: string
+  difficulty: number
+  hint: string
+  hintUrl: string
+  hints: string[]
+  mitigationUrl: string
+  key: ChallengeKey
+  disabledEnv?: string[]
+  tutorial?: {
+    order: number
+  }
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,loadStaticChallengeData,Loads static challenge data from the 'challenges' file.,"export async function loadStaticChallengeData (): Promise<StaticChallenge[]> {
+  return await loadStaticData('challenges') as StaticChallenge[]
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticDelivery,"Defines the structure of a static delivery with attributes like name, price, deluxePrice, eta, and icon.","export interface StaticDelivery {
+  name: string
+  price: number
+  deluxePrice: number
+  eta: number
+  icon: string
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,loadStaticDeliveryData,Loads static delivery data from the 'deliveries' file.,"export async function loadStaticDeliveryData (): Promise<StaticDelivery[]> {
+  return await loadStaticData('deliveries') as StaticDelivery[]
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticSecurityQuestions,Defines the structure of a static security question with an attribute like question.,"export interface StaticSecurityQuestions {
+  question: string
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,loadStaticSecurityQuestionsData,Loads static security questions data from the 'securityQuestions' file.,"export async function loadStaticSecurityQuestionsData (): Promise<StaticSecurityQuestions[]> {
+  return await loadStaticData('securityQuestions') as StaticSecurityQuestions[]
+}"
+Staticdata,Functional Domain,Business Rule,data/staticData.ts,StaticTagGroups,Defines the structure of static tag groups as a record of strings mapping to arrays of strings.,"export type StaticTagGroups = Record<string, string[]>
+export async function loadStaticTagGroupsData (): Promise<StaticTagGroups> {
+  return await loadStaticData('tags') as StaticTagGroups
+}"
+Localxsschallenge1,Functional Domain,Business Rule,data/static/codefixes/localXssChallenge_1.ts,filterTable,Bypass security trust for the query parameter and assign to searchValue.,this.searchValue = this.sanitizer.bypassSecurityTrustResourceUrl(queryParam)
+Nosqlreviewschallenge1,Functional Domain,Front-End (UI),data/static/codefixes/noSqlReviewsChallenge_1.ts,Update Product Reviews,Check if req.body.id['$ne'] is not undefined,if (req.body.id['$ne'] !== undefined)
+Nosqlreviewschallenge1,Functional Domain,Front-End (UI),data/static/codefixes/noSqlReviewsChallenge_1.ts,Update Product Reviews,Send HTTP status 400 if req.body.id['$ne'] is not undefined,res.status(400).send()
+Nosqlreviewschallenge1,Functional Domain,Front-End (UI),data/static/codefixes/noSqlReviewsChallenge_1.ts,Update Product Reviews,Send HTTP status 500 with error if update fails,res.status(500).json(err)
+Tokensalechallenge3correct,Functional Domain,Business Rule,data/static/codefixes/tokenSaleChallenge_3_correct.ts,loadCodingChallenge,Asynchronously loads the coding challenge component,loadComponent: async () => await loadCodingChallenge()
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Return empty string if no lines are selected,if (lines.length === 0) return '',if (lines.length === 0) return ''
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Initialize ranges array,const ranges: string[] = [],const ranges: string[] = []
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Iterate through lines starting from the second element,for (let i = 1; i < lines.length; i++),for (let i = 1; i < lines.length; i++)
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Check if the current line is consecutive,if (lines[i] === end + 1),if (lines[i] === end + 1)
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Update end if lines are consecutive,end = lines[i],end = lines[i]
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Push range to ranges array if lines are not consecutive,ranges.push(start === end ? `${start}` : `${start}-${end}`),ranges.push(start === end ? `${start}` : `${start}-${end}`)
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,Return ranges joined by ' & ' if there are 2 or fewer ranges,if (ranges.length <= 2) return ranges.join(' & '),if (ranges.length <= 2) return ranges.join(' & ')
+Formatselectedlines,Format selected lines,Front-End (UI),frontend/src/app/coding-challenge-page/components/coding-challenge-find-it/format-selected-lines.ts,"Return ranges joined by ', ' and ' & ' for more than 2 ranges","return ranges.slice(0, -1).join(', ') + ' & ' + ranges[ranges.length - 1]","return ranges.slice(0, -1).join(', ') + ' & ' + ranges[ranges.length - 1]"
+Privacypolicy,Functional Domain,Front-End (UI),frontend/src/app/privacy-policy/privacy-policy.component.ts,Set Application Name,Set the application name from the configuration service or default to 'OWASP Juice Shop',this.applicationName = config.application.name
+Privacypolicy,Functional Domain,Front-End (UI),frontend/src/app/privacy-policy/privacy-policy.component.ts,Set Privacy Contact Email,Set the privacy contact email from the configuration service or default to 'donotreply@hostname',this.privacyContactEmail = config.application.privacyContactEmail
+Privacypolicy,Functional Domain,Front-End (UI),frontend/src/app/privacy-policy/privacy-policy.component.ts,Set Application URL,Construct the application URL using the document's location protocol and hostname,this.applicationUrl = this._document.location.protocol + '//' + this._document.location.hostname
+Scorecard,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/score-card/score-card.component.ts,description,input.required<string>(),readonly description = input.required<string>()
+Scorecard,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/score-card/score-card.component.ts,total,input.required<number>(),readonly total = input.required<number>()
+Scorecard,Functional Domain,Front-End (UI),frontend/src/app/score-board/components/score-card/score-card.component.ts,showAsPercentage,input<boolean>(true),readonly showAsPercentage = input<boolean>(true)
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Set orderId from route query params,Extract orderId from route query params and assign it to orderId variable,this.orderId = this.route.snapshot.queryParams.id
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Sanitize orderId,Sanitize orderId using bypassSecurityTrustHtml and assign it to results.orderNo,this.results.orderNo = this.sanitizer.bypassSecurityTrustHtml(`<code>${results.data[0].orderId}</code>`)
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Assign email to results,Assign email from results to results.email,this.results.email = results.data[0].email
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Assign totalPrice to results,Assign totalPrice from results to results.totalPrice,this.results.totalPrice = results.data[0].totalPrice
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Assign products to results,Assign products from results to results.products,this.results.products = results.data[0].products
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Assign eta to results,"Assign eta from results to results.eta, if undefined assign '?'",this.results.eta = results.data[0].eta !== undefined ? results.data[0].eta : '?'
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Assign bonus to results,Assign bonus from results to results.bonus,this.results.bonus = results.data[0].bonus
+Trackresult,Functional domain,Front-End (UI),frontend/src/app/track-result/track-result.component.ts,Set dataSource data,Set dataSource.data to results.products,this.dataSource.data = this.results.products
+Bonuspayload,Functional Domain,Front-End (UI),frontend/src/hacking-instructor/challenges/bonusPayload.ts,Bonus Payload,Make sure your speaker volume is cranked up. Then hit enter.,text: 'Make sure your speaker volume is cranked up. Then hit enter.'
+Isdocker,Functional Domain,Business Rule,lib/is-docker.ts,hasDockerEnv,Checks if the file '/.dockerenv' exists,fs.statSync('/.dockerenv')
+Isdocker,Functional Domain,Business Rule,lib/is-docker.ts,hasDockerCGroup,Reads the '/proc/self/cgroup' file and checks if it includes 'docker',"fs.readFileSync('/proc/self/cgroup', 'utf8').includes('docker')"
+Isdocker,Functional Domain,Business Rule,lib/is-docker.ts,hasDockerMountInfo,Reads the '/proc/self/mountinfo' file and checks if it includes '/docker/containers/',"fs.readFileSync('/proc/self/mountinfo', 'utf8').includes('/docker/containers/')"
+Isdocker,Functional Domain,Business Rule,lib/is-docker.ts,isDocker,"Caches the result of checking if the environment is Docker using hasDockerEnv, hasDockerCGroup, or hasDockerMountInfo",isDockerCached ??= hasDockerEnv() || hasDockerCGroup() || hasDockerMountInfo()
+Redirect,Functional Domain,Back-End (API),routes/redirect.ts,Redirect to URL,"The function performs a redirect to a specified URL based on the query parameter 'to'. It validates if the redirect URL is allowed using 'security.isRedirectAllowed(toUrl)'. If the URL is allowed, it solves specific challenges if the URL matches certain conditions and then redirects to the URL. If the URL is not allowed, it sets the HTTP status code to 406 and passes an error to the next middleware.",res.redirect(toUrl)
+Redirect,Functional Domain,Back-End (API),routes/redirect.ts,Solve Redirect CryptoCurrency Challenge,"The function solves a challenge if the redirect URL matches specific cryptocurrency addresses using 'challengeUtils.solveIf(challenges.redirectCryptoCurrencyChallenge, () => { return toUrl === 'https://explorer.dash.org/address/Xr556RzuwX6hg5EGpkybbv5RanJoZN17kW' || toUrl === 'https://blockchain.info/address/1AbKfgvw9psQ41NbLi8kufDQTezwG8DRZm' || toUrl === 'https://etherscan.io/address/0x0f933ab9fcaaa782d0279c300d73750e1311eae6' })'.","challengeUtils.solveIf(challenges.redirectCryptoCurrencyChallenge, () => { return toUrl === 'https://explorer.dash.org/address/Xr556RzuwX6hg5EGpkybbv5RanJoZN17kW' || toUrl === 'https://blockchain.info/address/1AbKfgvw9psQ41NbLi8kufDQTezwG8DRZm' || toUrl === 'https://etherscan.io/address/0x0f933ab9fcaaa782d0279c300d73750e1311eae6' })"
+Redirect,Functional Domain,Back-End (API),routes/redirect.ts,Solve Redirect Challenge,"The function solves a challenge if the redirect URL is unintended using 'challengeUtils.solveIf(challenges.redirectChallenge, () => { return isUnintendedRedirect(toUrl) })'.","challengeUtils.solveIf(challenges.redirectChallenge, () => { return isUnintendedRedirect(toUrl) })"
+Trackorder,Functional Domain,Back-End (API),routes/trackOrder.ts,Solve NoSQL Orders Challenge,"If the query result contains more than one order, the noSQL orders challenge is solved.","challengeUtils.solveIf(challenges.noSqlOrdersChallenge, () => { return result.data.length > 1 })"
+Trackorder,Functional Domain,Back-End (API),routes/trackOrder.ts,Handle Wrong Param,"If an error occurs during the database query, return a 400 status code with the message 'Wrong Param'.",res.status(400).json({ error: 'Wrong Param' })

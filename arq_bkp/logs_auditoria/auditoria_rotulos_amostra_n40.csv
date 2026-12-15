@@ -1,0 +1,41 @@
+modulo,feature,language,text,label,rotulo_auditor,concorda
+Functional Domain,onDifficultyFilterChange,EN,"Interface Reaction: The content displayed should immediately reflect the selected difficulty level, with no delay.",0,1,False
+Functional Domain,Format selected lines,EN,Interface reaction: The system should return the concatenated string in the requested format.,0,1,False
+Functional Domain,showFeedbackDetails,EN,Validation Condition: The system opens a dialog using the FeedbackDetailsComponent when a user selects a feedback item.,0,1,False
+Functional domain,Handle Route Parameters,EN,The system must identify the 'challengeKey' within the URL path.,1,1,True
+Functional domain,Assign email to results,EN,"As a system, I want to assign the email from the results so that it can be stored in the results.email property.",0,0,True
+Functional Domain,startHackingInstructor,EN,"As a student, I want to start the hacking instructor for challenge ID '12345' so that I can begin my practical exercise.",0,0,True
+Functional Domain,isWindows,EN,Interface Reaction: The system should respond with a 200 OK status code and a JSON payload containing the boolean value indicating the Windows status.,1,1,True
+Functional Domain,Deluxe Status,EN,The system must send a GET request to '/rest/deluxe-membership'.,1,1,True
+Functional Domain,Get Wallet Balance,EN,Validation Condition: The system must successfully retrieve and return the wallet balance for an authenticated user.,1,1,True
+Functional Domain,StaticUserSecurityQuestion,EN,"As a security engineer, I want to establish a static user security question format to ensure identity verification.",0,0,True
+Functional Domain,toggleLineEffect,EN,These properties define the specific behavior of the line effect.,1,1,True
+Functional Domain,Range Difficulty Group,EN,"As a system, I want to return a range string when the start and end values differ so that the UI displays a clear range.",0,0,True
+Functional Domain,Disconnect Function,EN,"As a user, I want to disconnect my account so that I can secure my session.",0,0,True
+Functional Domain,discount,EN,Interface reaction: Display an error message stating 'Discount percentage cannot exceed 10.',1,1,True
+Update User Profile,Set new token cookie,EN,The system must set the new token as a cookie in the response.,1,1,True
+Functional Domain,hasDockerMountInfo,EN,"As a system administrator, I want the system to identify Docker environment markers by inspecting mount information.",0,0,True
+Functional Domain,Enter Admin Password,EN,"Interface reaction: Upon entering the password, the input field should display asterisks (*) to mask the entered characters.",0,1,False
+Functional Domain,Deluxe Status,EN,It should return the response data.,1,1,True
+Functional Domain,generateCoupon,EN,Interface Reaction: The system should display an error message and prevent the code from being generated.,0,1,False
+Functional Domain,Password change confirmation message,EN,The system must display a confirmation message immediately after a successful password change.,1,1,True
+Functional Domain,trustProductDescription,EN,Interface Reaction: The product description should be displayed as intended without any security warnings or restrictions.,0,1,False
+Functional Domain,Enter single quote in email,EN,"As a user, I want to be able to enter a single quote in the email field so that I can provide my correct email address.",0,0,True
+Functional Domain,launchHackingInstructor,EN,"As a user, I want the hacking instructor to be launched dynamically for a specific challenge so that I can receive guided instructions.",0,0,True
+Retrieve a list of languages with their translation percentages and status.,readFile,EN,It must return the full content of the specified file.,1,1,True
+Functional Domain,"app.post('/api/SecurityQuestions', security.denyAll())",EN,Validation Condition: Any POST request to '/api/SecurityQuestions' should be denied.,1,1,True
+Functional Domain,Serve Metrics,EN,Interface reaction: The system must display the requested metrics data in a clear and structured format.,0,1,False
+Functional Domain,Check for Web3 Wallet,EN,The system must check if window.ethereum is available.,1,1,True
+Functional Domain,Comment out query remainder,EN,The database engine must ignore all subsequent characters in the original query.,1,1,True
+Functional Domain,Observe error message,EN,"As a user, I want to see descriptive error messages instead of the generic '[object Object]' message so that I can understand the specific cause of the failure.",0,0,True
+Functional Domain,Login,EN,The login method sends a POST request to '/rest/user/login' with the provided parameters.,1,1,True
+Functional Domain,"app.use('/api/BasketItems', security.isAuthorized())",EN,"Validation condition: The app.use('/api/BasketItems', security.isAuthorized()) middleware must be applied to all requests to the '/api/BasketItems' endpoint.",1,1,True
+Functional Domain,Return Query Result as JSON,EN,Validation condition: The system returns the query result as a JSON response.,1,1,True
+Functional domain,Sanitize orderId,EN,"As a system, I want to sanitize the orderId so that it can be safely assigned to the results.orderNo property.",0,0,True
+Front-End (UI),Get Dependency,EN,It should return the specific dependency details based on the identifier provided.,1,1,True
+Functional Domain,Sorting Difficulties,EN,"As a system, I want to sort the selected difficulties to ensure they are processed in the correct order.",0,0,True
+Functional domain,errorHandlingChallenge,EN,"If the response status code is 200 or greater than 401, the system must handle the error accordingly.",1,1,True
+Functional Domain,StaticUserFeedback,EN,"As a system, I want to define a structure for static user feedback so that I can capture user comments and ratings.",0,0,True
+Functional Domain,File Upload Metrics,EN,"I want the data to be presented in a visually appealing and easy-to-understand format, so that I can quickly identify trends and make informed decisions about system usage and file format popularity.",0,0,True
+Functional Domain,Password Strength Progress,EN,The progress is calculated as a percentage.,1,0,False
+Functional Domain,Handle General Error,EN,Validation condition: Any general error.,1,1,True

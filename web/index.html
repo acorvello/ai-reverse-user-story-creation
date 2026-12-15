@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f7fb">
     <meta
       name="description"
-      content="Inspecione repositórios localmente e prepare a documentação de regras de negócio."
+      content="Inspect repositories locally and prepare business rule documentation."
     >
     <title>AI Reverse User Story Creation</title>
     <link rel="stylesheet" href="/styles.css">
@@ -14,7 +14,7 @@
   </head>
   <body>
     <div class="app-shell">
-      <aside class="sidebar" aria-label="Navegação principal">
+      <aside class="sidebar" aria-label="Main navigation">
         <a class="brand" href="#overview" aria-label="AI Reverse User Story Creation">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none">
@@ -29,7 +29,7 @@
           <span class="workspace-icon">R</span>
           <span class="workspace-copy">
             <span class="workspace-label">WORKSPACE</span>
-            <span class="workspace-name">Repositório local</span>
+            <span class="workspace-name" data-i18n="workspaceName">Local repository</span>
           </span>
         </div>
 
@@ -39,28 +39,41 @@
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="m3 8 7-5 7 5v8a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1V8Z" />
             </svg>
-            Visão geral
+            <span data-i18n="navOverview">Overview</span>
           </button>
           <button class="nav-link" type="button" data-page="analyze">
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M3 4h14v12H3z" />
               <path d="m7 8 2 2-2 2m4 0h3" />
             </svg>
-            Analisar repositório
+            <span data-i18n="navAnalyze">Analyze Repository</span>
+          </button>
+          <button class="nav-link" type="button" data-page="create-stories">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 4.5h12v11H4z" />
+              <path d="M7 8h6M7 11h4" />
+            </svg>
+            <span data-i18n="navCreate">Create User Stories</span>
+          </button>
+          <button class="nav-link" type="button" data-page="dataset">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 5h14M3 10h14M3 15h14" />
+            </svg>
+            <span>Dataset Visualization</span>
           </button>
           <button class="nav-link" type="button" data-page="history">
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M4 3.5h8l4 4V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3.5Z" />
               <path d="M12 3.5v4h4M7 11h6M7 14h4" />
             </svg>
-            Histórico de análises
+            <span>Analysis History</span>
           </button>
           <button class="nav-link" type="button" data-page="settings">
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <circle cx="10" cy="10" r="3" />
               <path d="m16 11.5 1-1.5-1-1.5-1.8-.3-.8-1.6.7-1.7L12 4l-1.5 1-1.5-1-2.1.9.7 1.7-.8 1.6-1.8.3-1 1.5 1 1.5 1.8.3.8 1.6-.7 1.7 2.1.9 1.5-1 1.5 1 2.1-.9-.7-1.7.8-1.6 1.8-.3Z" />
             </svg>
-            Configurações
+            <span data-i18n="navSettings">Settings</span>
           </button>
         </nav>
 
@@ -68,8 +81,8 @@
           <div class="local-status">
             <span class="status-dot" aria-hidden="true"></span>
             <span>
-              <strong>Execução local</strong>
-              <small>Os arquivos não saem da máquina</small>
+              <strong data-i18n="localExec">Local execution</strong>
+              <small data-i18n="localExecSub">Files never leave this machine</small>
             </span>
           </div>
           <div
@@ -82,14 +95,38 @@
             <span class="status-dot" aria-hidden="true"></span>
             <span>
               <strong>Ollama</strong>
-              <small id="ollama-status-text">Não conectado</small>
+              <small id="ollama-status-text" data-i18n="ollamaDisconnected">Not connected</small>
+            </span>
+          </div>
+          <div class="local-status ollama-status layer-model-status" id="layer-model-status-2" data-state="disconnected" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              <strong>Layer 2 · Technical Rules</strong>
+              <small id="layer-model-status-text-2">Not verified</small>
+              <small id="layer-model-name-2" class="ollama-model-name"></small>
+            </span>
+          </div>
+          <div class="local-status ollama-status layer-model-status" id="layer-model-status-3" data-state="disconnected" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              <strong>Layer 3 · User Stories</strong>
+              <small id="layer-model-status-text-3">Not verified</small>
+              <small id="layer-model-name-3" class="ollama-model-name"></small>
+            </span>
+          </div>
+          <div class="local-status ollama-status layer-model-status" id="layer-model-status-4" data-state="disconnected" role="status" aria-live="polite">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>
+              <strong>Layer 4 · Personas &amp; Export</strong>
+              <small id="layer-model-status-text-4">Not verified</small>
+              <small id="layer-model-name-4" class="ollama-model-name"></small>
             </span>
           </div>
           <div class="profile">
-            <span class="avatar">QA</span>
+            <span class="avatar">SE</span>
             <span class="profile-copy">
-              <strong>Projeto de QA</strong>
-              <small>Workspace pessoal</small>
+              <strong data-i18n="profileName">Software Engineer Project</strong>
+              <small data-i18n="profileSub">Personal workspace</small>
             </span>
           </div>
         </div>
@@ -97,21 +134,19 @@
 
       <main class="main-content">
         <header class="topbar">
-          <div class="breadcrumbs">
-            <span>Workspace</span>
-            <span class="breadcrumb-separator" aria-hidden="true">›</span>
-            <span id="breadcrumb-current">Visão geral</span>
+          <div class="breadcrumbs" id="breadcrumbs" aria-label="Structural navigation">
+            <span class="breadcrumb-current" data-i18n="navOverview">Overview</span>
           </div>
-          <span class="workspace-status"><span aria-hidden="true"></span> Workspace local</span>
+
         </header>
 
         <div class="page-content">
           <section class="page-view" data-view="overview">
             <div class="page-heading">
-              <p class="eyebrow">ENGENHARIA REVERSA</p>
+              <p class="eyebrow" data-i18n="overviewEyebrow">REVERSE ENGINEERING</p>
               <h1>AI Reverse User Story Creation</h1>
-              <p class="page-description">
-                Explore o código, encontre evidências e prepare a documentação das regras de negócio — tudo localmente.
+              <p class="page-description" data-i18n="overviewDesc">
+                Explore the code, find evidence and prepare business rule documentation — all locally.
               </p>
             </div>
 
@@ -123,197 +158,612 @@
                 </svg>
               </span>
               <div class="welcome-copy">
-                <h2>Comece pelo seu repositório</h2>
-                <p>Identifique arquivos de código relevantes antes de documentar histórias e regras com evidências.</p>
+                <h2 data-i18n="welcomeTitle">Start with your repository</h2>
+                <p data-i18n="welcomeDesc">Identify relevant source files before documenting stories and rules with evidence.</p>
               </div>
-              <button class="button button-primary" type="button" data-go="analyze">Analisar repositório</button>
+              <button class="button button-primary" type="button" data-go="analyze" data-i18n="welcomeBtn">Analyze repository</button>
             </article>
 
-            <section class="overview-grid" aria-label="Resumo da última análise">
+            <section class="overview-grid" aria-label="Last scan summary">
               <article class="summary-card">
                 <span class="summary-icon lavender" aria-hidden="true">⌘</span>
-                <div><p>Última análise</p><strong id="overview-date">Ainda não analisado</strong></div>
+                <div><p data-i18n="overviewLastScan">Last scan</p><strong id="overview-date" data-i18n="overviewNeverScanned">Not yet scanned</strong></div>
               </article>
               <article class="summary-card">
                 <span class="summary-icon blue" aria-hidden="true">▤</span>
-                <div><p>Arquivos identificados</p><strong id="overview-files">—</strong></div>
+                <div><p data-i18n="overviewFilesFound">Files identified</p><strong id="overview-files">—</strong></div>
               </article>
               <article class="summary-card">
                 <span class="summary-icon green" aria-hidden="true">⌁</span>
-                <div><p>Repositório</p><strong id="overview-root" class="summary-path">Nenhum selecionado</strong></div>
+                <div><p data-i18n="overviewRepo">Repository</p><strong id="overview-root" class="summary-path" data-i18n-empty="overviewNoneSelected">None selected</strong></div>
               </article>
             </section>
 
             <section class="info-panel">
               <div>
-                <p class="eyebrow">PRÓXIMA ETAPA</p>
-                <h2>Do código ao dataset de features</h2>
-                <p>
-                  Inspecione um repositório e gere um CSV com features e actions extraídas pelo Ollama local.
+                <p class="eyebrow" data-i18n="nextStepEyebrow">NEXT STEP</p>
+                <h2 data-i18n="nextStepTitle">From code to feature dataset</h2>
+                <p data-i18n="nextStepDesc">
+                  Inspect a repository and generate a CSV with features and actions extracted by the local Ollama.
                 </p>
               </div>
-              <span class="planned-badge">Saída CSV · uma linha por feature</span>
+              <span class="planned-badge" data-i18n="nextStepBadge">CSV output · one row per feature</span>
             </section>
           </section>
 
           <section class="page-view" data-view="analyze" hidden>
             <div class="page-heading">
-              <p class="eyebrow">INSPEÇÃO DO CÓDIGO</p>
-              <h1>Analisar repositório</h1>
-              <p class="page-description">
-                Informe o caminho de uma pasta local. O scanner lista arquivos de código compatíveis e ignora diretórios comuns de dependências.
+              <p class="eyebrow" data-i18n="analyzeEyebrow">CODE INSPECTION</p>
+              <h1 data-i18n="analyzeTitle">Analyze repository</h1>
+              <p class="page-description" data-i18n="analyzeDesc">
+                Select a local folder to inspect. The scanner lists compatible source files and ignores common dependency directories.
               </p>
             </div>
 
             <form class="scan-card" id="scan-form">
-              <label for="repository-path">Caminho do repositório</label>
-              <p class="field-help">Use o caminho completo da pasta que deseja inspecionar.</p>
+              <label for="repository-path" data-i18n="repoPathLabel">Repository path</label>
+              <p class="field-help" data-i18n="repoPathHelp">Click "Select Repository" to browse for the folder or enter the full path.</p>
               <div class="scan-controls">
                 <span class="path-icon" aria-hidden="true">⌕</span>
                 <input
                   id="repository-path"
                   name="root"
                   type="text"
-                  placeholder="D:\projetos\meu-repositorio"
+                  placeholder="Click Select Repository to choose a folder"
                   autocomplete="off"
-                  required
                 >
-                <button class="button button-primary" id="scan-button" type="submit">
-                  <span class="button-label">Inspecionar código</span>
+                <button class="button button-primary" id="select-repo-button" type="button">
+                  <span class="button-label" data-i18n="selectRepoBtn">Select Repository</span>
                   <span class="button-spinner" aria-hidden="true"></span>
                 </button>
               </div>
-              <p class="form-feedback" id="scan-feedback" role="status" aria-live="polite">
-                A análise é feita nesta máquina; nenhum arquivo é enviado para serviços externos.
+                <p class="form-feedback" id="scan-feedback" role="status" aria-live="polite" data-i18n="scanFeedbackDefault">
+                Analysis runs on this machine; no files are sent to external services.
               </p>
             </form>
 
-            <section class="results-section" aria-label="Resultado da inspeção">
+            <section class="results-section" aria-label="Inspection result">
               <div class="section-heading">
                 <div>
-                  <p class="eyebrow">RESULTADO</p>
-                  <h2>Arquivos encontrados</h2>
+                  <p class="eyebrow" data-i18n="resultEyebrow">RESULT</p>
+                  <h2 data-i18n="resultTitle">Files found</h2>
                 </div>
-                <span class="result-count" id="result-count">Aguardando análise</span>
+                <span class="result-count" id="result-count" data-i18n="awaitingScan">Awaiting scan</span>
               </div>
-              <div class="stats-grid" id="scan-stats" hidden>
-                <article class="stat-card"><span>Arquivos</span><strong id="stat-files">0</strong></article>
-                <article class="stat-card"><span>Extensões</span><strong id="stat-extensions">0</strong></article>
-                <article class="stat-card"><span>Tamanho total</span><strong id="stat-size">0 KB</strong></article>
-              </div>
-              <section class="dataset-card" id="dataset-panel" hidden aria-label="Gerar dataset">
-                <div class="dataset-copy">
-                  <p class="eyebrow">EXPORTAÇÃO</p>
-                  <h2>Dataset de features e actions</h2>
-                  <p id="dataset-feedback" role="status" aria-live="polite">
-                    O CSV será salvo na pasta datasets.
-                  </p>
-                </div>
-                <button class="button button-primary" id="generate-dataset" type="button">
-                  <span class="button-label">Gerar dataset CSV</span>
+              <div class="results-actions">
+                <button class="button button-primary" id="inspect-button" type="button">
+                  <span class="button-label" data-i18n="inspectBtn">Inspect Repository</span>
                   <span class="button-spinner" aria-hidden="true"></span>
                 </button>
-              </section>
+              </div>
+              <p class="form-feedback inspect-feedback" id="inspect-feedback" role="status" aria-live="polite"></p>
+              <div class="stats-grid" id="scan-stats" hidden>
+                <article class="stat-card"><span data-i18n="statFiles">Files</span><strong id="stat-files">0</strong></article>
+                <article class="stat-card"><span data-i18n="statExtensions">Extensions</span><strong id="stat-extensions">0</strong></article>
+                <article class="stat-card"><span data-i18n="statSize">Total size</span><strong id="stat-size">0 KB</strong></article>
+              </div>
               <div class="file-table-wrap" id="file-table-wrap" hidden>
                 <table class="file-table">
-                  <thead><tr><th>Arquivo</th><th>Tipo</th><th>Tamanho</th></tr></thead>
+                  <thead><tr><th data-i18n="colFile">File</th><th data-i18n="colType">Type</th><th data-i18n="colSize">Size</th></tr></thead>
                   <tbody id="file-list"></tbody>
                 </table>
               </div>
               <div class="empty-state" id="empty-state">
                 <span class="empty-icon" aria-hidden="true">⌕</span>
-                <strong>Nenhum resultado para mostrar</strong>
-                <span>Informe um caminho válido para iniciar a inspeção do código.</span>
+                <strong data-i18n="emptyTitle">No results to show</strong>
+                <span data-i18n="emptyDesc">Enter a valid path to start the code inspection.</span>
+              </div>
+              <div class="results-next" id="results-next" hidden>
+                <button class="button button-primary" id="next-stories-button" type="button" data-go="create-stories">
+                  <span class="button-label">Next</span>
+                </button>
               </div>
             </section>
 
             <footer class="content-footer">
-              <span>AI REVERSE USER STORY CREATION <span aria-hidden="true">·</span> QUALIDADE COM EVIDÊNCIAS</span>
-              <span>PROCESSAMENTO LOCAL</span>
+              <span>AI REVERSE USER STORY CREATION <span aria-hidden="true">·</span> <span data-i18n="footerQuality">QUALITY WITH EVIDENCE</span></span>
+              <span data-i18n="footerLocal">LOCAL PROCESSING</span>
             </footer>
+          </section>
+
+          <section class="page-view" data-view="create-stories" hidden>
+            <div class="page-heading">
+              <p class="eyebrow" data-i18n="createEyebrow">STORY GENERATION</p>
+              <h1 data-i18n="createTitle">Create User Stories From Repository</h1>
+              <p class="page-description" data-i18n="createDesc">
+                Review the inspected repository and generate User Stories and acceptance criteria from the source code.
+              </p>
+            </div>
+
+            <section class="overview-grid" aria-label="Selected repository summary">
+              <article class="summary-card">
+                <span class="summary-icon green" aria-hidden="true">⌁</span>
+                <div><p data-i18n="storiesRepoLabel">Selected repository</p><strong id="stories-root" class="summary-path" data-i18n-empty="overviewNoneSelected">None selected</strong></div>
+              </article>
+              <article class="summary-card">
+                <span class="summary-icon blue" aria-hidden="true">▤</span>
+                <div><p data-i18n="storiesFilesLabel">Compatible files</p><strong id="stories-files">—</strong></div>
+              </article>
+            </section>
+
+            <section class="dataset-card" id="dataset-panel" hidden aria-label="Configure layered processing">
+              <div class="dataset-copy">
+                <p class="eyebrow">FOUR-LAYER PIPELINE</p>
+                <h2>Process the repository one layer at a time</h2>
+                <p id="dataset-feedback" role="status" aria-live="polite">
+                  Each completed layer saves a checkpoint and displays a short report before you continue.
+                </p>
+              </div>
+              <div class="output-dir-row">
+                <label for="output-dir-input" class="output-dir-label">Checkpoint and dataset folder</label>
+                <div class="scan-controls output-dir-controls">
+                  <span class="path-icon" aria-hidden="true">⌕</span>
+                  <input id="output-dir-input" type="text" placeholder="Loading default path..." autocomplete="off">
+                  <button class="button button-secondary" id="select-output-dir-button" type="button">
+                    <span class="button-label" data-i18n="changeFolderBtn">Change folder</span>
+                    <span class="button-spinner" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <p class="form-feedback" id="output-dir-feedback"></p>
+              </div>
+              <div class="output-dir-row">
+                <label for="story-language" class="output-dir-label">User Story language</label>
+                <select id="story-language" name="story_language">
+                  <option value="en">English</option>
+                  <option value="pt-BR">Portuguese (Brazil)</option>
+                  <option value="both">English + Portuguese (Brazil)</option>
+                </select>
+                <p class="field-help">The web interface remains in English. This setting controls generated stories and persona variations.</p>
+              </div>
+            </section>
+
+            <section class="layer-workflow" id="layer-workflow" hidden aria-label="Four-layer processing">
+              <div class="layer-settings-link">
+                <p>Layer models and prompts are managed in Settings. A saved configuration is validated before processing or resuming.</p>
+                <button class="button button-secondary" type="button" data-page="settings">Configure Ollama and layers</button>
+              </div>
+              <article class="layer-card" data-layer-card="1">
+                <div class="layer-card-heading">
+                  <div><p class="eyebrow">LAYER 1 · CPU</p><h2>Structural analysis and front/back correlation</h2></div>
+                  <span class="layer-status" id="layer-status-1" aria-live="polite">Pending</span>
+                </div>
+                <p class="layer-description">Filter source files, remove noise and clones, and group related files into modules.</p>
+                <button class="button button-primary layer-run-button" type="button" data-layer="1">Run layer 1</button>
+                <div class="layer-progress" id="layer-progress-1" data-layer-progress="1" hidden>
+                  <div class="progress-header">
+                    <span class="layer-progress-label">Layer 1 progress</span>
+                    <span class="layer-progress-times">
+                      <span class="layer-progress-elapsed">Elapsed: 0s</span>
+                      <span class="layer-progress-remaining">Remaining: estimating…</span>
+                      <span class="layer-progress-percent">0%</span>
+                    </span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-label="Layer 1 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill"></div>
+                  </div>
+                  <div class="progress-footer">
+                    <p class="progress-detail"></p>
+                    <button class="button button-danger cancel-layer-button" type="button">
+                      <span class="button-label" data-i18n="stopBtn">Stop layer</span>
+                      <span class="button-spinner" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="layer-summary" id="layer-summary-1" role="status" aria-live="polite" hidden></div>
+                <p class="layer-error" id="layer-error-1" role="alert" hidden></p>
+                <div class="layer-report" id="layer-report-1" role="status" aria-live="polite" hidden></div>
+              </article>
+              <article class="layer-card" data-layer-card="2">
+                <div class="layer-card-heading">
+                  <div><p class="eyebrow">LAYER 2 · TECHNICAL RULES</p><h2>Evidence-backed technical reverse engineering</h2></div>
+                  <span class="layer-status" id="layer-status-2" aria-live="polite">Pending</span>
+                </div>
+                <p class="layer-description">Extract atomic rules and reject any evidence that does not occur literally in the repository.</p>
+                <button class="button button-primary layer-run-button" type="button" data-layer="2">Run layer 2</button>
+                <div class="layer-progress" id="layer-progress-2" data-layer-progress="2" hidden>
+                  <div class="progress-header">
+                    <span class="layer-progress-label">Layer 2 progress</span>
+                    <span class="layer-progress-times">
+                      <span class="layer-progress-elapsed">Elapsed: 0s</span>
+                      <span class="layer-progress-remaining">Remaining: estimating…</span>
+                      <span class="layer-progress-percent">0%</span>
+                    </span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-label="Layer 2 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill"></div>
+                  </div>
+                  <div class="progress-footer">
+                    <p class="progress-detail"></p>
+                    <button class="button button-danger cancel-layer-button" type="button">
+                      <span class="button-label" data-i18n="stopBtn">Stop layer</span>
+                      <span class="button-spinner" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="layer-summary" id="layer-summary-2" role="status" aria-live="polite" hidden></div>
+                <p class="layer-error" id="layer-error-2" role="alert" hidden></p>
+                <div class="layer-report" id="layer-report-2" role="status" aria-live="polite" hidden></div>
+              </article>
+              <article class="layer-card" data-layer-card="3">
+                <div class="layer-card-heading">
+                  <div><p class="eyebrow">LAYER 3 · USER STORIES</p><h2>Natural-language story writing</h2></div>
+                  <span class="layer-status" id="layer-status-3" aria-live="polite">Pending</span>
+                </div>
+                <p class="layer-description">Convert verified rules into English user stories in small batches.</p>
+                <button class="button button-primary layer-run-button" type="button" data-layer="3">Run layer 3</button>
+                <div class="layer-progress" id="layer-progress-3" data-layer-progress="3" hidden>
+                  <div class="progress-header">
+                    <span class="layer-progress-label">Layer 3 progress</span>
+                    <span class="layer-progress-times">
+                      <span class="layer-progress-elapsed">Elapsed: 0s</span>
+                      <span class="layer-progress-remaining">Remaining: estimating…</span>
+                      <span class="layer-progress-percent">0%</span>
+                    </span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-label="Layer 3 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill"></div>
+                  </div>
+                  <div class="progress-footer">
+                    <p class="progress-detail"></p>
+                    <button class="button button-danger cancel-layer-button" type="button">
+                      <span class="button-label" data-i18n="stopBtn">Stop layer</span>
+                      <span class="button-spinner" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="layer-summary" id="layer-summary-3" role="status" aria-live="polite" hidden></div>
+                <p class="layer-error" id="layer-error-3" role="alert" hidden></p>
+                <div class="layer-report" id="layer-report-3" role="status" aria-live="polite" hidden></div>
+              </article>
+              <article class="layer-card" data-layer-card="4">
+                <div class="layer-card-heading">
+                  <div><p class="eyebrow">LAYER 4 · PERSONAS & EXPORT</p><h2>Persona expansion, audits and final CSV</h2></div>
+                  <span class="layer-status" id="layer-status-4" aria-live="polite">Pending</span>
+                </div>
+                <p class="layer-description">Create Agile PO, Technical QA and Subjective PO variations, filter duplicates and export the final dataset.</p>
+                <button class="button button-primary layer-run-button" type="button" data-layer="4">Run layer 4</button>
+                <div class="layer-progress" id="layer-progress-4" data-layer-progress="4" hidden>
+                  <div class="progress-header">
+                    <span class="layer-progress-label">Layer 4 progress</span>
+                    <span class="layer-progress-times">
+                      <span class="layer-progress-elapsed">Elapsed: 0s</span>
+                      <span class="layer-progress-remaining">Remaining: estimating…</span>
+                      <span class="layer-progress-percent">0%</span>
+                    </span>
+                  </div>
+                  <div class="progress-track" role="progressbar" aria-label="Layer 4 progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill"></div>
+                  </div>
+                  <div class="progress-footer">
+                    <p class="progress-detail"></p>
+                    <button class="button button-danger cancel-layer-button" type="button">
+                      <span class="button-label" data-i18n="stopBtn">Stop layer</span>
+                      <span class="button-spinner" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                </div>
+                <div class="layer-summary" id="layer-summary-4" role="status" aria-live="polite" hidden></div>
+                <p class="layer-error" id="layer-error-4" role="alert" hidden></p>
+                <div class="layer-report" id="layer-report-4" role="status" aria-live="polite" hidden></div>
+              </article>
+            </section>
+
+            <section class="dataset-stats" id="dataset-stats" hidden aria-label="Dataset statistics">
+              <p class="eyebrow" data-i18n="datasetStatsEyebrow">FINAL DATASET</p>
+              <div class="stats-grid stats-grid-5">
+                <article class="stat-card">
+                  <span data-i18n="dsStoriesLabel">Stories created</span>
+                  <strong id="ds-stories">—</strong>
+                </article>
+                <article class="stat-card">
+                  <span data-i18n="dsElapsedLabel">Generation time</span>
+                  <strong id="ds-elapsed">—</strong>
+                </article>
+                <article class="stat-card">
+                  <span data-i18n="dsSizeLabel">File size</span>
+                  <strong id="ds-size">—</strong>
+                </article>
+                <article class="stat-card">
+                  <span data-i18n="dsColumnsLabel">Columns identified</span>
+                  <strong id="ds-columns">—</strong>
+                </article>
+                <article class="stat-card">
+                  <span data-i18n="dsPathLabel">File saved to</span>
+                  <strong id="ds-path" class="summary-path" title="">—</strong>
+                </article>
+              </div>
+            </section>
+
+            <section class="info-panel">
+              <div>
+                <p class="eyebrow" data-i18n="nextStepEyebrow">NEXT STEP</p>
+                <h2 data-i18n="createNextTitle">User Stories from the repository</h2>
+                <p id="stories-status-text" data-i18n="createNextDesc">
+                  Select and inspect a repository in the previous step to start creating User Stories.
+                </p>
+              </div>
+            </section>
+
+            <footer class="content-footer page-nav-footer">
+              <button class="button button-secondary" type="button" data-go="analyze">
+                ← Back
+              </button>
+              <button class="button button-primary" type="button" data-go="dataset">
+                Next →
+              </button>
+            </footer>
+          </section>
+
+          <section class="page-view" data-view="dataset" hidden>
+            <div class="page-heading">
+              <p class="eyebrow">DATASET</p>
+              <h1>Dataset Visualization</h1>
+              <p class="page-description">Preview generated CSV datasets in formatted cards, table or raw view.</p>
+            </div>
+            <section class="history-panel dataset-visualization-panel" aria-labelledby="dataset-visualization-title">
+              <div class="history-panel-heading">
+                <div>
+                  <p class="eyebrow">DATASET</p>
+                  <h2 id="dataset-visualization-title">Dataset visualization</h2>
+                </div>
+                <label class="button button-secondary dataset-file-button" for="dataset-csv-file">Choose CSV</label>
+                <input id="dataset-csv-file" type="file" accept=".csv,text/csv" hidden>
+              </div>
+              <div class="dataset-summary" id="dataset-summary" hidden>
+                <div class="dataset-summary-file">
+                  <strong id="dataset-file-name"></strong>
+                </div>
+                <span id="dataset-record-count"></span>
+                <div class="dataset-columns" id="dataset-columns" aria-label="CSV columns"></div>
+              </div>
+              <div class="dataset-view-tabs" role="tablist" aria-label="Dataset visualizations">
+                <button class="dataset-view-tab active" id="dataset-tab-cards" type="button" role="tab" aria-selected="true" aria-controls="dataset-cards-view" data-dataset-view="cards">Formatted cards</button>
+                <button class="dataset-view-tab" id="dataset-tab-table" type="button" role="tab" aria-selected="false" aria-controls="dataset-table-view" data-dataset-view="table">Table</button>
+                <button class="dataset-view-tab" id="dataset-tab-raw" type="button" role="tab" aria-selected="false" aria-controls="dataset-raw-view" data-dataset-view="raw">Raw CSV</button>
+              </div>
+              <div class="dataset-visualization-scroll" id="dataset-visualization-scroll" tabindex="0">
+                <div class="dataset-view-content" id="dataset-cards-view" role="tabpanel" aria-labelledby="dataset-tab-cards"></div>
+                <div class="dataset-view-content" id="dataset-table-view" role="tabpanel" aria-labelledby="dataset-tab-table" hidden></div>
+                <pre class="dataset-raw-csv" id="dataset-raw-view" role="tabpanel" aria-labelledby="dataset-tab-raw" hidden></pre>
+                <div class="dataset-view-empty" id="dataset-view-empty">
+                  Choose a generated CSV file to preview its records here.
+                </div>
+              </div>
+              <p class="form-feedback" id="dataset-view-feedback" role="status" aria-live="polite"></p>
+            </section>
           </section>
 
           <section class="page-view" data-view="history" hidden>
             <div class="page-heading">
-              <p class="eyebrow">ATIVIDADE LOCAL</p>
-              <h1>Histórico de análises</h1>
-              <p class="page-description">Revisite as inspeções feitas nesta sessão do navegador.</p>
+              <p class="eyebrow">PIPELINE</p>
+              <h1>Analysis History</h1>
+              <p class="page-description">Layer performance metrics and generation run log.</p>
             </div>
-            <div class="history-list" id="history-list"></div>
-            <div class="empty-state history-empty" id="history-empty">
-              <span class="empty-icon" aria-hidden="true">◷</span>
-              <strong>Seu histórico aparecerá aqui</strong>
-              <span>Faça uma inspeção para registrar a atividade desta sessão.</span>
-              <button class="button button-primary" type="button" data-go="analyze">Analisar repositório</button>
-            </div>
+            <section class="history-panel" aria-labelledby="history-log-title">
+              <div class="history-panel-heading">
+                <div>
+                  <p class="eyebrow">RUNS</p>
+                  <h2 id="history-log-title">Generation runs</h2>
+                </div>
+                <div class="history-toolbar">
+                  <button class="button button-secondary" id="history-refresh" type="button">&#8635; Refresh</button>
+                  <div class="history-filter">
+                    <label for="history-status-filter">Filter:</label>
+                    <select id="history-status-filter">
+                      <option value="">All</option>
+                      <option value="ok">ok</option>
+                      <option value="cancelled">cancelled</option>
+                      <option value="error">error</option>
+                    </select>
+                  </div>
+                  <p class="form-feedback" id="history-feedback" role="status" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="file-table-wrap history-table-wrap" id="history-table-wrap" hidden>
+                <table class="file-table history-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Repository</th>
+                      <th>Model</th>
+                      <th>Language</th>
+                      <th>Stories</th>
+                      <th>Modules</th>
+                      <th>Skipped</th>
+                      <th>Time</th>
+                      <th>Size</th>
+                      <th>File</th>
+                      <th>Status</th>
+                      <th>Open</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-tbody"></tbody>
+                </table>
+              </div>
+              <div class="empty-state" id="history-empty">
+                <span class="empty-icon" aria-hidden="true">&#9719;</span>
+                <strong>No generations recorded</strong>
+                <span>Generate a dataset to log activity.</span>
+                <button class="button button-primary" type="button" data-go="create-stories">Generate Dataset</button>
+              </div>
+            </section>
+            <section class="history-panel layer-performance-panel" aria-labelledby="layer-performance-title">
+              <div class="history-panel-heading">
+                <div>
+                  <p class="eyebrow">PIPELINE</p>
+                  <h2 id="layer-performance-title">Layer performance and audit</h2>
+                </div>
+                <span class="layer-performance-total" id="layer-performance-total"></span>
+              </div>
+              <p class="layer-performance-source" id="layer-performance-source"></p>
+              <div id="run-selector-wrap" class="run-selector-wrap" hidden>
+                <label for="run-selector" class="run-selector-label">Execution run</label>
+                <select id="run-selector" class="run-selector-select"></select>
+              </div>
+              <div class="file-table-wrap layer-performance-table-wrap" id="layer-performance-table-wrap" hidden>
+                <table class="file-table layer-performance-table">
+                  <thead>
+                    <tr>
+                      <th>Layer</th>
+                      <th>Engine / model</th>
+                      <th>Processed volume and filters</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody id="layer-performance-tbody"></tbody>
+                </table>
+              </div>
+              <div class="layer-performance-empty" id="layer-performance-empty">
+                Select a run above to load its layer statistics.
+              </div>
+            </section>
           </section>
 
           <section class="page-view" data-view="settings" hidden>
             <div class="page-heading">
-              <p class="eyebrow">PREFERÊNCIAS</p>
-              <h1>Configurações</h1>
-              <p class="page-description">Configure o scanner e o Ollama local usados para analisar e exportar o dataset.</p>
+              <p class="eyebrow" data-i18n="settingsEyebrow">PREFERENCES</p>
+              <h1 data-i18n="settingsTitle">Settings</h1>
+              <p class="page-description" data-i18n="settingsDesc">Configure the scanner and local Ollama used to analyze and export the dataset.</p>
+            </div>
+            <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+              <button class="settings-tab active" id="settings-tab-general" type="button" role="tab" aria-selected="true" aria-controls="settings-panel-general" data-settings-tab="general">General</button>
+              <button class="settings-tab" id="settings-tab-ollama" type="button" role="tab" aria-selected="false" aria-controls="settings-panel-ollama" data-settings-tab="ollama">Ollama and layers</button>
             </div>
             <form class="settings-card settings-form" id="settings-form">
-              <div class="settings-form-heading">
-                <span class="settings-symbol" aria-hidden="true">⌘</span>
-                <div>
-                  <h2>Configurações da análise local</h2>
-                  <p>As alterações são salvas em <code>conf/settings.json</code> e carregadas ao iniciar a aplicação.</p>
+              <section class="settings-panel" id="settings-panel-general" role="tabpanel" aria-labelledby="settings-tab-general" data-settings-panel="general">
+                <div class="settings-form-heading">
+                  <span class="settings-symbol" aria-hidden="true">⌘</span>
+                  <div>
+                    <h2 data-i18n="settingsFormTitle">Local analysis settings</h2>
+                    <p data-i18n="settingsFormDesc">Changes are saved to <code>conf/settings.json</code> and loaded on startup.</p>
+                  </div>
                 </div>
-              </div>
-              <div class="settings-field">
-                <label for="ollama-base-url">Endereço do Ollama local</label>
-                <input id="ollama-base-url" name="ollama_base_url" type="url" required>
-                <p class="field-help">Por padrão, o Ollama é acessado em http://localhost:11434.</p>
-                <div class="ollama-test-row">
-                  <button class="button button-primary" id="ollama-test" type="button">Testar conexão</button>
-                  <p class="settings-feedback" id="ollama-feedback" role="status" aria-live="polite">
-                    A conexão será verificada ao iniciar e ao testar manualmente.
-                  </p>
+                <div class="settings-field">
+                  <label for="ui-theme" data-i18n="themeLabel">Interface theme</label>
+                  <select id="ui-theme" name="ui_theme">
+                    <option value="system" data-i18n="themeSystem">Follow system</option>
+                    <option value="light" data-i18n="themeLight">Light</option>
+                    <option value="dark" data-i18n="themeDark">Dark</option>
+                  </select>
+                  <p class="field-help" data-i18n="themeHelp">Choose the visual theme of the application.</p>
                 </div>
-              </div>
-              <div class="settings-field">
-                <label for="ollama-model">Modelo Ollama</label>
-                <select id="ollama-model" name="ollama_model" disabled>
-                  <option value="">Teste a conexão para carregar os modelos.</option>
-                </select>
-                <p class="field-help" id="ollama-model-help">
-                  O modelo escolhido será salvo ao clicar em Salvar configurações.
-                </p>
-              </div>
-              <div class="settings-field">
-                <label for="max-file-bytes">Tamanho máximo por arquivo</label>
-                <div class="settings-number-field">
-                  <input id="max-file-bytes" name="max_file_bytes" type="number" min="1" max="100000000" step="1" required>
-                  <span>bytes</span>
+                <div class="settings-field">
+                  <label for="max-file-bytes" data-i18n="maxFileSizeLabel">Maximum file size</label>
+                  <div class="settings-number-field">
+                    <input id="max-file-bytes" name="max_file_bytes" type="number" min="0.001" max="4096" step="0.001" required>
+                    <span>MB</span>
+                  </div>
+                  <p class="field-help" data-i18n="maxFileSizeHelp">Maximum value: 4096 MB (4 GB).</p>
                 </div>
-                <p class="field-help">Valor máximo: 100 MB.</p>
-              </div>
-              <div class="settings-field">
-                <label for="include-extensions">Extensões analisadas</label>
-                <textarea id="include-extensions" name="include_extensions" rows="2" required></textarea>
-                <p class="field-help">Separe as extensões por vírgula e inclua o ponto (ex.: .py, .ts).</p>
-              </div>
-              <div class="settings-field">
-                <label for="ignore-dirs">Pastas ignoradas</label>
-                <textarea id="ignore-dirs" name="ignore_dirs" rows="3"></textarea>
-                <p class="field-help">Informe nomes de pastas separados por vírgula (ex.: .git, node_modules).</p>
-              </div>
-              <div class="settings-field">
-                <label for="sensitive-patterns">Padrões de arquivos sensíveis</label>
-                <textarea id="sensitive-patterns" name="sensitive_patterns" rows="2"></textarea>
-                <p class="field-help">Padrões de nome separados por vírgula (ex.: .env, *.pem).</p>
-              </div>
+                <div class="settings-field">
+                  <label for="include-extensions" data-i18n="extensionsLabel">Analyzed extensions</label>
+                  <textarea id="include-extensions" name="include_extensions" rows="2" required></textarea>
+                  <p class="field-help" data-i18n="extensionsHelp">Separate extensions with a comma and include the dot (e.g. .py, .ts).</p>
+                </div>
+                <div class="settings-field">
+                  <label for="ignore-dirs" data-i18n="ignoreDirsLabel">Ignored folders</label>
+                  <textarea id="ignore-dirs" name="ignore_dirs" rows="3"></textarea>
+                  <p class="field-help" data-i18n="ignoreDirsHelp">Enter folder names separated by commas (e.g. .git, node_modules).</p>
+                </div>
+                <div class="settings-field">
+                  <label for="sensitive-patterns" data-i18n="sensitivePatternsLabel">Sensitive file patterns</label>
+                  <textarea id="sensitive-patterns" name="sensitive_patterns" rows="2"></textarea>
+                  <p class="field-help" data-i18n="sensitivePatternsHelp">Name patterns separated by commas (e.g. .env, *.pem).</p>
+                </div>
+              </section>
+
+              <section class="settings-panel" id="settings-panel-ollama" role="tabpanel" aria-labelledby="settings-tab-ollama" data-settings-panel="ollama" hidden>
+                <div class="settings-form-heading">
+                  <span class="settings-symbol" aria-hidden="true">AI</span>
+                  <div>
+                    <h2>Ollama and four-layer pipeline</h2>
+                    <p>Choose an installed model and edit the prompt used by each AI layer. Original prompts remain available to restore.</p>
+                  </div>
+                </div>
+                <div class="settings-field">
+                  <label for="ollama-base-url" data-i18n="ollamaUrlLabel">Local Ollama address</label>
+                  <input id="ollama-base-url" name="ollama_base_url" type="url" required>
+                  <p class="field-help" data-i18n="ollamaUrlHelp">By default, Ollama is accessed at http://localhost:11434.</p>
+                  <div class="ollama-test-row">
+                    <button class="button button-primary" id="ollama-test" type="button" data-i18n="testConnBtn">Test connection</button>
+                    <p class="settings-feedback" id="ollama-feedback" role="status" aria-live="polite" data-i18n="ollamaFeedbackDefault">
+                      Test the connection to load locally installed models.
+                    </p>
+                  </div>
+                </div>
+                <div class="layer-settings-list">
+                  <article class="layer-settings-card" data-layer-settings="2">
+                    <div class="layer-settings-heading">
+                      <div><p class="eyebrow">LAYER 2 · TECHNICAL RULES</p><h3>Technical reverse engineering</h3></div>
+                    </div>
+                    <div class="settings-field">
+                      <label for="settings-layer-model-2">Ollama model</label>
+                      <select id="settings-layer-model-2" name="layer_model_2" disabled><option value="">Test Ollama to load models.</option></select>
+                    </div>
+                    <div class="settings-field">
+                      <label for="settings-layer-prompt-2">Layer prompt</label>
+                      <textarea id="settings-layer-prompt-2" name="layer_prompt_2" rows="10" spellcheck="false"></textarea>
+                      <p class="field-help">Template variables: <code>{{radical}}</code>, <code>{{roles}}</code>, <code>{{files}}</code>, <code>{{chunk_index}}</code>, <code>{{chunk_count}}</code>, <code>{{messages}}</code>, <code>{{code}}</code>.</p>
+                      <button class="button button-secondary restore-layer-prompt" type="button" data-restore-layer="2">Restore original prompt</button>
+                    </div>
+                  </article>
+                  <article class="layer-settings-card" data-layer-settings="3">
+                    <div class="layer-settings-heading">
+                      <div><p class="eyebrow">LAYER 3 · USER STORIES</p><h3>Natural-language story writing</h3></div>
+                    </div>
+                    <div class="settings-field">
+                      <label for="settings-layer-model-3">Ollama model</label>
+                      <select id="settings-layer-model-3" name="layer_model_3" disabled><option value="">Test Ollama to load models.</option></select>
+                    </div>
+                    <div class="settings-field">
+                      <label for="settings-layer-prompt-3">Layer prompt</label>
+                      <textarea id="settings-layer-prompt-3" name="layer_prompt_3" rows="10" spellcheck="false"></textarea>
+                      <p class="field-help">Template variables: <code>{{batch_size}}</code>, <code>{{items}}</code>.</p>
+                      <button class="button button-secondary restore-layer-prompt" type="button" data-restore-layer="3">Restore original prompt</button>
+                    </div>
+                  </article>
+                  <article class="layer-settings-card" data-layer-settings="4">
+                    <div class="layer-settings-heading">
+                      <div><p class="eyebrow">LAYER 4 · PERSONAS & EXPORT</p><h3>Persona expansion</h3></div>
+                    </div>
+                    <div class="settings-field">
+                      <label for="settings-layer-model-4">Ollama model</label>
+                      <select id="settings-layer-model-4" name="layer_model_4" disabled><option value="">Test Ollama to load models.</option></select>
+                    </div>
+                    <div class="settings-field">
+                      <label for="settings-layer-prompt-4">Layer prompt</label>
+                      <textarea id="settings-layer-prompt-4" name="layer_prompt_4" rows="10" spellcheck="false"></textarea>
+                      <p class="field-help">Template variables: <code>{{feature}}</code>, <code>{{module}}</code>, <code>{{base_story}}</code>.</p>
+                      <button class="button button-secondary restore-layer-prompt" type="button" data-restore-layer="4">Restore original prompt</button>
+                    </div>
+                  </article>
+                </div>
+                <details class="settings-legacy">
+                  <summary>Legacy single-pass endpoint settings</summary>
+                  <div class="settings-field">
+                    <label for="ollama-model" data-i18n="ollamaModelLabel">Ollama model</label>
+                    <select id="ollama-model" name="ollama_model" disabled>
+                      <option value="" data-i18n="ollamaModelPlaceholder">Test the connection to load models.</option>
+                    </select>
+                  </div>
+                  <div class="settings-field">
+                    <label for="generation-prompt" data-i18n="promptLabel">Generation prompt</label>
+                    <textarea id="generation-prompt" name="generation_prompt" rows="8" spellcheck="false"></textarea>
+                    <p class="field-help" data-i18n="promptHelp">
+                      Prompt used by the legacy <code>/api/generate</code> endpoint. A backup is saved to <code>conf/prompt_backup.txt</code>.
+                    </p>
+                  </div>
+                </details>
+              </section>
               <div class="settings-actions">
-                <button class="button button-primary" id="settings-save" type="submit">Salvar configurações</button>
-                <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite">
-                  Carregando configurações locais...
+                <button class="button button-primary" id="settings-save" type="submit" data-i18n="saveSettingsBtn">Save settings</button>
+                <p class="settings-feedback" id="settings-feedback" role="status" aria-live="polite" data-i18n="settingsLoadingFeedback">
+                  Loading local settings...
                 </p>
               </div>
             </form>
-            <div class="settings-note">
-              O filtro por nome não garante que todos os segredos sejam removidos. Revise o repositório e os resultados antes de compartilhá-los.
+            <div class="settings-note" data-i18n="settingsNote">
+              The name filter does not guarantee that all secrets are removed. Review the repository and results before sharing them.
             </div>
           </section>
         </div>

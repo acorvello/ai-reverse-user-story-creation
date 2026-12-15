@@ -26,3 +26,6 @@ Thumbs.db
 
 # Jupyter notebook
 *.ipynb
+
+#backup folder
+.arq_bkp/

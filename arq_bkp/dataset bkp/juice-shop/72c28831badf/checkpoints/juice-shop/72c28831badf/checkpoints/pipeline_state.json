@@ -1,0 +1,69 @@
+{
+  "root": "D:\\projetos\\juice-shop",
+  "layers": {
+    "1": {
+      "status": "paused",
+      "progress": 48,
+      "total": 760,
+      "report": {
+        "files_scanned": 759,
+        "files_processed": 48,
+        "files_with_business_logic": 38,
+        "noise_files_removed": 10,
+        "chars_pruned": 23485,
+        "elapsed_seconds": 24.68,
+        "model_runs": [
+          {
+            "model": "CPU",
+            "prompt_revision": null,
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-07T15:03:58"
+          }
+        ],
+        "models_used": [
+          "CPU"
+        ],
+        "prompt_revisions": [],
+        "model": "CPU"
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "CPU",
+          "prompt_revision": null,
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-07T15:03:58"
+        }
+      ],
+      "model": "CPU",
+      "story_language": "pt-BR",
+      "started_at": "2026-12-07T15:03:58",
+      "progress_at_start": 0,
+      "detail": "48/759 source files processed",
+      "finished_at": "2026-12-07T15:04:23"
+    },
+    "2": {
+      "status": "pending",
+      "progress": 0,
+      "total": 0,
+      "report": null,
+      "error": null
+    },
+    "3": {
+      "status": "pending",
+      "progress": 0,
+      "total": 0,
+      "report": null,
+      "error": null
+    },
+    "4": {
+      "status": "pending",
+      "progress": 0,
+      "total": 0,
+      "report": null,
+      "error": null
+    }
+  },
+  "running_layer": null,
+  "final_output": null
+}

@@ -1,0 +1,6 @@
+timestamp,repository,engine,model,story_language,stories_created,stories_created_en,stories_created_pt_br,modules_processed,modules_skipped,elapsed_seconds,file_size_bytes,output_file,status,snapshot_path
+2026-11-27 15:06:57,D:\projetos\juice-shop,ollama,qwen2.5-coder:1.5b,,437,,,117,0,211,191461,juice-shop_20261127_150657.csv,ok,
+2026-11-27 16:00:35,D:\projetos\juice-shop,ollama,qwen2.5-coder:1.5b,,812,,,117,2,968,403854,juice-shop_20261127_160035.csv,ok,
+2026-12-09 14:20:34,D:\projetos\juice-shop,ollama-four-layer,qwen2.5-coder:7b,both,2275,,,162,62,8484,1520922,juice-shop_20261209_142034.csv,ok,
+2026-12-10 19:09:32,D:\projetos\juice-shop,ollama-four-layer,qwen2.5-coder:7b,both,2449,1226,1223,162,59,9540,1622819,juice-shop_20261210_190932_EN.csv; juice-shop_20261210_190932_PT-BR.csv,ok,
+2026-12-11 15:49:51,D:\projetos\juice-shop,ollama-four-layer,qwen2.5-coder:7b,pt-BR,1276,0,1276,162,52,13027,862883,juice-shop_20261211_154951.csv,ok,

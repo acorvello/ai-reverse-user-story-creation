@@ -1,0 +1,462 @@
+{
+  "root": "D:\\projetos\\juice-shop",
+  "layers": {
+    "1": {
+      "status": "completed",
+      "progress": 760,
+      "total": 760,
+      "report": {
+        "files_scanned": 759,
+        "files_processed": 759,
+        "files_with_business_logic": 249,
+        "noise_files_removed": 510,
+        "unique_files": 182,
+        "duplicate_files_removed": 67,
+        "modules_correlated": 162,
+        "chars_pruned": 144447,
+        "elapsed_seconds": 159.63,
+        "model_runs": [
+          {
+            "model": "CPU",
+            "prompt_revision": null,
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-14T14:41:02"
+          }
+        ],
+        "models_used": [
+          "CPU"
+        ],
+        "prompt_revisions": [],
+        "model": "CPU"
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "CPU",
+          "prompt_revision": null,
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-14T14:41:02"
+        }
+      ],
+      "model": "CPU",
+      "story_language": "en",
+      "started_at": "2026-12-14T14:41:02",
+      "progress_at_start": 0,
+      "detail": "Finalizing duplicate removal and module correlation...",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada1_modulos.json",
+      "finished_at": "2026-12-14T14:43:42"
+    },
+    "2": {
+      "status": "completed",
+      "progress": 162,
+      "total": 162,
+      "report": {
+        "rules_approved": 490,
+        "rules_extracted": 1145,
+        "hallucinations_rejected": 647,
+        "evidence_validation_rejections": 647,
+        "duplicate_rules_removed": 8,
+        "modules_processed": 162,
+        "modules_total": 162,
+        "modules_without_rules": 65,
+        "chunks_processed": 183,
+        "logical_inventory_items": 1462,
+        "inventory_samples": [
+          {
+            "module": "Server",
+            "item": "validatePreconditions"
+          },
+          {
+            "module": "Server",
+            "item": "cleanupFtpFolder"
+          },
+          {
+            "module": "Server",
+            "item": "validateConfig"
+          },
+          {
+            "module": "Server",
+            "item": "rateLimit"
+          },
+          {
+            "module": "Server",
+            "item": "security.isAuthorized"
+          }
+        ],
+        "samples": [
+          {
+            "feature": "errorhandler",
+            "rule": "require('errorhandler')",
+            "evidence": "const errorhandler = require('errorhandler')"
+          },
+          {
+            "feature": "application.customMetricsPrefix",
+            "rule": "config.get<string>('application.customMetricsPrefix')",
+            "evidence": "const appName = config.get<string>('application.customMetricsPrefix')"
+          },
+          {
+            "feature": "view engine",
+            "rule": "app.set('view engine', 'hbs')",
+            "evidence": "app.set('view engine', 'hbs')"
+          }
+        ],
+        "model": "qwen2.5-coder:14b",
+        "elapsed_seconds": 2992.88,
+        "model_runs": [
+          {
+            "model": "qwen2.5-coder:14b",
+            "prompt_revision": "8333da69bdda",
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-14T14:44:41"
+          },
+          {
+            "model": "qwen2.5-coder:14b",
+            "prompt_revision": "8333da69bdda",
+            "units_completed_at_start": 26,
+            "started_at": "2026-12-14T15:15:14"
+          },
+          {
+            "model": "qwen2.5-coder:14b",
+            "prompt_revision": "8333da69bdda",
+            "units_completed_at_start": 26,
+            "started_at": "2026-12-14T15:22:08"
+          }
+        ],
+        "models_used": [
+          "qwen2.5-coder:14b"
+        ],
+        "prompt_revisions": [
+          "8333da69bdda"
+        ]
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "prompt_revision": "8333da69bdda",
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-14T14:44:41"
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "prompt_revision": "8333da69bdda",
+          "units_completed_at_start": 26,
+          "started_at": "2026-12-14T15:15:14"
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "prompt_revision": "8333da69bdda",
+          "units_completed_at_start": 26,
+          "started_at": "2026-12-14T15:22:08"
+        }
+      ],
+      "model": "qwen2.5-coder:14b",
+      "story_language": "en",
+      "started_at": "2026-12-14T15:22:08",
+      "progress_at_start": 26,
+      "detail": "Module 162/162: Rsnoutput",
+      "finished_at": "2026-12-14T16:12:01",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada2_regras.csv"
+    },
+    "3": {
+      "status": "completed",
+      "progress": 490,
+      "total": 490,
+      "report": {
+        "base_stories": 489,
+        "language_counts": {
+          "en": 489,
+          "pt-BR": 0
+        },
+        "rules_processed": 490,
+        "rules_completed": 490,
+        "batch_size": 5,
+        "micro_batches": 98,
+        "fallback_calls": 5,
+        "model": "gemma4:12b",
+        "samples": [
+          {
+            "feature": "errorhandler",
+            "story": "As a developer, I want to include the 'errorhandler' module so that I can manage application errors effectively. The system must require the 'errorhandler' module. It must be initialized during the application startup.",
+            "module": "Functional Domain",
+            "source_file": "server.ts"
+          },
+          {
+            "feature": "application.customMetricsPrefix",
+            "story": "As a system administrator, I want to configure the 'application.customMetricsPrefix' so that metrics are correctly prefixed. The system must retrieve the 'application.customMetricsPrefix' from the configuration. The value must be treated as a string.",
+            "module": "Functional Domain",
+            "source_file": "server.ts"
+          },
+          {
+            "feature": "view engine",
+            "story": "As a developer, I want to set the 'view engine' to 'hbs' so that the application renders Handlebars templates. The application must set the 'view engine' property. The value must be 'hbs'.",
+            "module": "Functional Domain",
+            "source_file": "server.ts"
+          }
+        ],
+        "elapsed_seconds": 1448.2,
+        "model_runs": [
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-14T16:12:09"
+          },
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 185,
+            "started_at": "2026-12-15T09:36:14"
+          },
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 465,
+            "started_at": "2026-12-15T11:07:51"
+          },
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 465,
+            "started_at": "2026-12-15T11:13:16"
+          },
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 465,
+            "started_at": "2026-12-15T12:44:50"
+          },
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 465,
+            "started_at": "2026-12-15T12:52:51"
+          },
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 465,
+            "started_at": "2026-12-15T13:03:32"
+          }
+        ],
+        "models_used": [
+          "gemma4:12b"
+        ],
+        "prompt_revisions": [
+          "e52af1048513"
+        ],
+        "seconds_per_story": 2.96
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-14T16:12:09"
+        },
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 185,
+          "started_at": "2026-12-15T09:36:14"
+        },
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 465,
+          "started_at": "2026-12-15T11:07:51"
+        },
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 465,
+          "started_at": "2026-12-15T11:13:16"
+        },
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 465,
+          "started_at": "2026-12-15T12:44:50"
+        },
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 465,
+          "started_at": "2026-12-15T12:52:51"
+        },
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 465,
+          "started_at": "2026-12-15T13:03:32"
+        }
+      ],
+      "model": "gemma4:12b",
+      "story_language": "en",
+      "started_at": "2026-12-15T13:03:32",
+      "progress_at_start": 465,
+      "detail": "Batch complete: 490/490 rules",
+      "finished_at": "2026-12-15T13:27:40",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada3_user_stories.csv"
+    },
+    "4": {
+      "status": "completed",
+      "progress": 490,
+      "total": 490,
+      "report": {
+        "base_stories": 489,
+        "stories_processed": 489,
+        "variations_approved": 700,
+        "variations_rejected": 767,
+        "persona_audit": {
+          "po_agil": {
+            "accepted": 92,
+            "rejected": 397
+          },
+          "qa_tecnico": {
+            "accepted": 447,
+            "rejected": 42
+          },
+          "po_subjetivo": {
+            "accepted": 161,
+            "rejected": 328
+          }
+        },
+        "near_duplicates_removed": 49,
+        "model": "qwen2.5-coder:7b",
+        "final_stories": 1140,
+        "expansion_factor": 2.33,
+        "file_name": "juice-shop_20261215_135349.csv",
+        "output_path": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv",
+        "outputs": [
+          {
+            "language": "en",
+            "file_name": "juice-shop_20261215_135349.csv",
+            "output_path": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv",
+            "final_stories": 1140,
+            "file_size_bytes": 726085
+          }
+        ],
+        "output_paths": [
+          "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv"
+        ],
+        "file_names": [
+          "juice-shop_20261215_135349.csv"
+        ],
+        "file_size_bytes": 726085,
+        "file_size_mb": 0.692,
+        "language_counts": {
+          "en": 1140,
+          "pt-BR": 0
+        },
+        "samples": [
+          {
+            "feature": "errorhandler",
+            "base_story": "As a developer, I want to include the 'errorhandler' module so that I can manage application errors effectively. The system must require the 'errorhandler' module. It must be initialized during the application startup.",
+            "language": "en",
+            "po_agil": "",
+            "qa_tecnico": "Validation condition: The 'errorhandler' module must be included in the project. Interface reaction: The application must fail to start if the 'errorhandler' module is not included.",
+            "po_subjetivo": ""
+          },
+          {
+            "feature": "application.customMetricsPrefix",
+            "base_story": "As a system administrator, I want to configure the 'application.customMetricsPrefix' so that metrics are correctly prefixed. The system must retrieve the 'application.customMetricsPrefix' from the configuration. The value must be treated as a string.",
+            "language": "en",
+            "po_agil": "",
+            "qa_tecnico": "Validation condition: The system retrieves the 'application.customMetricsPrefix' from the configuration. Interface reaction: The system treats the value as a string.",
+            "po_subjetivo": ""
+          },
+          {
+            "feature": "view engine",
+            "base_story": "As a developer, I want to set the 'view engine' to 'hbs' so that the application renders Handlebars templates. The application must set the 'view engine' property. The value must be 'hbs'.",
+            "language": "en",
+            "po_agil": "",
+            "qa_tecnico": "Validation condition: The 'view engine' property is set to 'hbs'. Interface reaction: The application renders Handlebars templates.",
+            "po_subjetivo": "As a developer, I want to set the 'view engine' to 'hbs' so that the application renders Handlebars templates, providing a seamless and intuitive user experience for developers."
+          }
+        ],
+        "elapsed_seconds": 1557.91,
+        "model_runs": [
+          {
+            "model": "qwen2.5-coder:7b",
+            "prompt_revision": "f0b087b757eb",
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-15T13:27:52"
+          }
+        ],
+        "models_used": [
+          "qwen2.5-coder:7b"
+        ],
+        "prompt_revisions": [
+          "f0b087b757eb"
+        ],
+        "pipeline_performance": {
+          "layers": [
+            {
+              "layer": 1,
+              "models": [
+                "CPU"
+              ],
+              "volume": 162,
+              "elapsed_seconds": 159.63
+            },
+            {
+              "layer": 2,
+              "models": [
+                "qwen2.5-coder:14b"
+              ],
+              "volume": 490,
+              "elapsed_seconds": 2992.88
+            },
+            {
+              "layer": 3,
+              "models": [
+                "gemma4:12b"
+              ],
+              "volume": 489,
+              "elapsed_seconds": 1448.2
+            },
+            {
+              "layer": 4,
+              "models": [
+                "qwen2.5-coder:7b"
+              ],
+              "volume": 1140,
+              "elapsed_seconds": 1557.91
+            }
+          ],
+          "total_elapsed_seconds": 6158.62,
+          "expansion_factor": 2.33,
+          "seconds_per_final_story": 5.4
+        },
+        "seconds_per_final_story": 5.4
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "prompt_revision": "f0b087b757eb",
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-15T13:27:52"
+        }
+      ],
+      "model": "qwen2.5-coder:7b",
+      "story_language": "en",
+      "started_at": "2026-12-15T13:27:52",
+      "progress_at_start": 0,
+      "detail": "Finalizing duplicate audit and CSV export...",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada4_personas.csv",
+      "final_output": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv",
+      "final_outputs": [
+        "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv"
+      ],
+      "finished_at": "2026-12-15T13:53:49"
+    }
+  },
+  "running_layer": null,
+  "final_output": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv",
+  "final_outputs": [
+    "D:\\projetos\\ai-reverse-user-story-creation\\dataset test EN\\juice-shop\\juice-shop_20261215_135349.csv"
+  ]
+}

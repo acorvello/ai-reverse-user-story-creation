@@ -1,0 +1,86 @@
+{
+  "root": "D:\\projetos\\juice-shop",
+  "layers": {
+    "1": {
+      "status": "completed",
+      "progress": 760,
+      "total": 760,
+      "report": {
+        "files_scanned": 759,
+        "files_processed": 759,
+        "files_with_business_logic": 249,
+        "noise_files_removed": 510,
+        "unique_files": 182,
+        "duplicate_files_removed": 67,
+        "modules_correlated": 162,
+        "chars_pruned": 144447,
+        "elapsed_seconds": 114.07,
+        "model_runs": [
+          {
+            "model": "CPU",
+            "prompt_revision": null,
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-15T14:03:04"
+          },
+          {
+            "model": "CPU",
+            "prompt_revision": null,
+            "units_completed_at_start": 32,
+            "started_at": "2026-12-15T14:03:32"
+          }
+        ],
+        "models_used": [
+          "CPU"
+        ],
+        "prompt_revisions": [],
+        "model": "CPU"
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "CPU",
+          "prompt_revision": null,
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-15T14:03:04"
+        },
+        {
+          "model": "CPU",
+          "prompt_revision": null,
+          "units_completed_at_start": 32,
+          "started_at": "2026-12-15T14:03:32"
+        }
+      ],
+      "model": "CPU",
+      "story_language": "both",
+      "started_at": "2026-12-15T14:03:32",
+      "progress_at_start": 32,
+      "detail": "Finalizing duplicate removal and module correlation...",
+      "finished_at": "2026-12-15T14:05:26",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test 1512\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada1_modulos.json"
+    },
+    "2": {
+      "status": "pending",
+      "progress": 0,
+      "total": 0,
+      "report": null,
+      "error": null
+    },
+    "3": {
+      "status": "pending",
+      "progress": 0,
+      "total": 0,
+      "report": null,
+      "error": null
+    },
+    "4": {
+      "status": "pending",
+      "progress": 0,
+      "total": 0,
+      "report": null,
+      "error": null
+    }
+  },
+  "running_layer": null,
+  "final_output": null,
+  "final_outputs": []
+}

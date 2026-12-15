@@ -1,0 +1,378 @@
+{
+  "root": "D:\\projetos\\juice-shop",
+  "layers": {
+    "1": {
+      "status": "completed",
+      "progress": 760,
+      "total": 760,
+      "report": {
+        "files_scanned": 759,
+        "files_processed": 759,
+        "files_with_business_logic": 249,
+        "noise_files_removed": 510,
+        "unique_files": 182,
+        "duplicate_files_removed": 67,
+        "modules_correlated": 162,
+        "chars_pruned": 144447,
+        "elapsed_seconds": 132.02,
+        "model_runs": [
+          {
+            "model": "CPU",
+            "prompt_revision": null,
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-11T11:33:58"
+          }
+        ],
+        "models_used": [
+          "CPU"
+        ],
+        "prompt_revisions": [],
+        "model": "CPU"
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "CPU",
+          "prompt_revision": null,
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-11T11:33:58"
+        }
+      ],
+      "model": "CPU",
+      "story_language": "pt-BR",
+      "started_at": "2026-12-11T11:33:58",
+      "progress_at_start": 0,
+      "detail": "Finalizing duplicate removal and module correlation...",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada1_modulos.json",
+      "finished_at": "2026-12-11T11:36:10"
+    },
+    "2": {
+      "status": "completed",
+      "progress": 162,
+      "total": 162,
+      "report": {
+        "rules_approved": 551,
+        "rules_extracted": 1217,
+        "hallucinations_rejected": 656,
+        "evidence_validation_rejections": 656,
+        "duplicate_rules_removed": 10,
+        "modules_processed": 162,
+        "modules_total": 162,
+        "modules_without_rules": 52,
+        "chunks_processed": 183,
+        "logical_inventory_items": 1429,
+        "inventory_samples": [
+          {
+            "module": "Server",
+            "item": "validatePreconditions"
+          },
+          {
+            "module": "Server",
+            "item": "cleanupFtpFolder"
+          },
+          {
+            "module": "Server",
+            "item": "validateConfig"
+          },
+          {
+            "module": "Server",
+            "item": "profileImageUrlUpload"
+          },
+          {
+            "module": "Server",
+            "item": "addMemory"
+          }
+        ],
+        "samples": [
+          {
+            "feature": "errorhandler",
+            "rule": "Use errorhandler middleware",
+            "evidence": "const errorhandler = require('errorhandler')"
+          },
+          {
+            "feature": "application.customMetricsPrefix",
+            "rule": "Retrieve application custom metrics prefix from config",
+            "evidence": "const appName = config.get<string>('application.customMetricsPrefix')"
+          },
+          {
+            "feature": "view engine",
+            "rule": "Set view engine to 'hbs'",
+            "evidence": "app.set('view engine', 'hbs')"
+          }
+        ],
+        "model": "qwen2.5-coder:14b",
+        "elapsed_seconds": 3224.53,
+        "model_runs": [
+          {
+            "model": "qwen2.5-coder:14b",
+            "prompt_revision": "8333da69bdda",
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-11T11:36:17"
+          },
+          {
+            "model": "qwen2.5-coder:14b",
+            "prompt_revision": "8333da69bdda",
+            "units_completed_at_start": 26,
+            "started_at": "2026-12-11T12:12:07"
+          }
+        ],
+        "models_used": [
+          "qwen2.5-coder:14b"
+        ],
+        "prompt_revisions": [
+          "8333da69bdda"
+        ]
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "qwen2.5-coder:14b",
+          "prompt_revision": "8333da69bdda",
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-11T11:36:17"
+        },
+        {
+          "model": "qwen2.5-coder:14b",
+          "prompt_revision": "8333da69bdda",
+          "units_completed_at_start": 26,
+          "started_at": "2026-12-11T12:12:07"
+        }
+      ],
+      "model": "qwen2.5-coder:14b",
+      "story_language": "pt-BR",
+      "started_at": "2026-12-11T12:12:07",
+      "progress_at_start": 26,
+      "detail": "Module 162/162: Rsnoutput",
+      "finished_at": "2026-12-11T13:05:52",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada2_regras.csv"
+    },
+    "3": {
+      "status": "completed",
+      "progress": 551,
+      "total": 551,
+      "report": {
+        "base_stories": 551,
+        "language_counts": {
+          "en": 0,
+          "pt-BR": 551
+        },
+        "rules_processed": 551,
+        "rules_completed": 551,
+        "batch_size": 5,
+        "micro_batches": 111,
+        "fallback_calls": 2,
+        "model": "gemma4:12b",
+        "samples": [
+          {
+            "feature": "errorhandler",
+            "story": "Como um desenvolvedor, eu quero que o sistema utilize um middleware de tratamento de erros para capturar exceções de forma centralizada. O middleware deve interceptar todas as requisições. Ele deve retornar o erro apropriado para o cliente.",
+            "module": "Functional Domain",
+            "source_file": "server.ts"
+          },
+          {
+            "feature": "application.customMetricsPrefix",
+            "story": "Como um administrador do sistema, eu quero que o prefixo de métricas personalizadas seja recuperado das configurações para garantir a correta identificação dos dados. O sistema deve ler o valor da configuração de prefixo. Esse valor deve ser aplicado a todas as métricas geradas.",
+            "module": "Functional Domain",
+            "source_file": "server.ts"
+          },
+          {
+            "feature": "view engine",
+            "story": "Como um desenvolvedor front-end, eu quero que o motor de visualização seja definido como 'hbs' para renderizar as páginas corretamente. O sistema deve configurar o motor de visualização para 'hbs'. A renderização deve seguir os padrões do Handlebars.",
+            "module": "Functional Domain",
+            "source_file": "server.ts"
+          }
+        ],
+        "elapsed_seconds": 7505.7,
+        "model_runs": [
+          {
+            "model": "gemma4:12b",
+            "prompt_revision": "e52af1048513",
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-11T13:08:05"
+          }
+        ],
+        "models_used": [
+          "gemma4:12b"
+        ],
+        "prompt_revisions": [
+          "e52af1048513"
+        ],
+        "seconds_per_story": 13.62
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "gemma4:12b",
+          "prompt_revision": "e52af1048513",
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-11T13:08:05"
+        }
+      ],
+      "model": "gemma4:12b",
+      "story_language": "pt-BR",
+      "started_at": "2026-12-11T13:08:05",
+      "progress_at_start": 0,
+      "detail": "Batch complete: 551/551 rules",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada3_user_stories.csv",
+      "finished_at": "2026-12-11T15:13:10"
+    },
+    "4": {
+      "status": "completed",
+      "progress": 552,
+      "total": 552,
+      "report": {
+        "base_stories": 551,
+        "stories_processed": 551,
+        "variations_approved": 823,
+        "variations_rejected": 830,
+        "persona_audit": {
+          "po_agil": {
+            "accepted": 111,
+            "rejected": 440
+          },
+          "qa_tecnico": {
+            "accepted": 512,
+            "rejected": 39
+          },
+          "po_subjetivo": {
+            "accepted": 200,
+            "rejected": 351
+          }
+        },
+        "near_duplicates_removed": 98,
+        "model": "qwen2.5-coder:7b",
+        "final_stories": 1276,
+        "expansion_factor": 2.32,
+        "file_name": "juice-shop_20261211_154951.csv",
+        "output_path": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv",
+        "outputs": [
+          {
+            "language": "pt-BR",
+            "file_name": "juice-shop_20261211_154951.csv",
+            "output_path": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv",
+            "final_stories": 1276,
+            "file_size_bytes": 862883
+          }
+        ],
+        "output_paths": [
+          "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv"
+        ],
+        "file_names": [
+          "juice-shop_20261211_154951.csv"
+        ],
+        "file_size_bytes": 862883,
+        "file_size_mb": 0.823,
+        "language_counts": {
+          "en": 0,
+          "pt-BR": 1276
+        },
+        "samples": [
+          {
+            "feature": "errorhandler",
+            "base_story": "Como um desenvolvedor, eu quero que o sistema utilize um middleware de tratamento de erros para capturar exceções de forma centralizada. O middleware deve interceptar todas as requisições. Ele deve retornar o erro apropriado para o cliente.",
+            "language": "pt-BR",
+            "po_agil": "",
+            "qa_tecnico": "Validação: Middleware deve interceptar todas as requisições. Interface: Retornar erro apropriado para o cliente.",
+            "po_subjetivo": ""
+          },
+          {
+            "feature": "application.customMetricsPrefix",
+            "base_story": "Como um administrador do sistema, eu quero que o prefixo de métricas personalizadas seja recuperado das configurações para garantir a correta identificação dos dados. O sistema deve ler o valor da configuração de prefixo. Esse valor deve ser aplicado a todas as métricas geradas.",
+            "language": "pt-BR",
+            "po_agil": "",
+            "qa_tecnico": "Validação: O sistema deve ler corretamente o valor da configuração de prefixo de métricas personalizadas. Interface: Exibir mensagem de erro se o valor da configuração for vazio ou inválido.",
+            "po_subjetivo": ""
+          },
+          {
+            "feature": "view engine",
+            "base_story": "Como um desenvolvedor front-end, eu quero que o motor de visualização seja definido como 'hbs' para renderizar as páginas corretamente. O sistema deve configurar o motor de visualização para 'hbs'. A renderização deve seguir os padrões do Handlebars.",
+            "language": "pt-BR",
+            "po_agil": "",
+            "qa_tecnico": "Validação: O sistema deve receber a configuração 'hbs' e renderizar a página conforme os padrões do Handlebars. Interface: A renderização deve ser exibida corretamente sem erros.",
+            "po_subjetivo": "Como um desenvolvedor front-end, eu quero que o motor de visualização seja configurado como 'hbs' para renderizar as páginas corretamente. O sistema deve configurar o motor de visualização para 'hbs'. A renderização deve seguir os padrões do Handlebars, proporcionando uma experiência de usuário fluida e agradável."
+          }
+        ],
+        "elapsed_seconds": 2164.53,
+        "model_runs": [
+          {
+            "model": "qwen2.5-coder:7b",
+            "prompt_revision": "f0b087b757eb",
+            "units_completed_at_start": 0,
+            "started_at": "2026-12-11T15:13:46"
+          }
+        ],
+        "models_used": [
+          "qwen2.5-coder:7b"
+        ],
+        "prompt_revisions": [
+          "f0b087b757eb"
+        ],
+        "pipeline_performance": {
+          "layers": [
+            {
+              "layer": 1,
+              "models": [
+                "CPU"
+              ],
+              "volume": 162,
+              "elapsed_seconds": 132.02
+            },
+            {
+              "layer": 2,
+              "models": [
+                "qwen2.5-coder:14b"
+              ],
+              "volume": 551,
+              "elapsed_seconds": 3224.53
+            },
+            {
+              "layer": 3,
+              "models": [
+                "gemma4:12b"
+              ],
+              "volume": 551,
+              "elapsed_seconds": 7505.7
+            },
+            {
+              "layer": 4,
+              "models": [
+                "qwen2.5-coder:7b"
+              ],
+              "volume": 1276,
+              "elapsed_seconds": 2164.53
+            }
+          ],
+          "total_elapsed_seconds": 13026.78,
+          "expansion_factor": 2.32,
+          "seconds_per_final_story": 10.21
+        },
+        "seconds_per_final_story": 10.21
+      },
+      "error": null,
+      "model_runs": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "prompt_revision": "f0b087b757eb",
+          "units_completed_at_start": 0,
+          "started_at": "2026-12-11T15:13:46"
+        }
+      ],
+      "model": "qwen2.5-coder:7b",
+      "story_language": "pt-BR",
+      "started_at": "2026-12-11T15:13:46",
+      "progress_at_start": 0,
+      "detail": "Finalizing duplicate audit and CSV export...",
+      "checkpoint": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\72c28831badf\\checkpoints\\juice-shop_cp_camada4_personas.csv",
+      "final_output": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv",
+      "final_outputs": [
+        "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv"
+      ],
+      "finished_at": "2026-12-11T15:49:51"
+    }
+  },
+  "running_layer": null,
+  "final_output": "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv",
+  "final_outputs": [
+    "D:\\projetos\\ai-reverse-user-story-creation\\dataset test PT-BR\\juice-shop\\juice-shop_20261211_154951.csv"
+  ]
+}

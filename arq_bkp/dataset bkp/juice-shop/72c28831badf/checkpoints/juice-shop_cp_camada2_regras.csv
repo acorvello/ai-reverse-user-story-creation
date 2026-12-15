@@ -1,0 +1,90 @@
+radical_origem,modulo,papel_arquitetural,arquivo_origem,nome_da_feature,especificacao_tecnica,evidencia_codigo
+Server,Functional Domain,Regra de Negócio,server.ts,validatePreconditions,Function called during server startup to validate preconditions.,"void collectDurationPromise('validatePreconditions', validatePreconditions)()"
+Server,Functional Domain,Regra de Negócio,server.ts,cleanupFtpFolder,Function called during server startup to clean up FTP folder.,"void collectDurationPromise('cleanupFtpFolder', cleanupFtpFolder)()"
+Server,Functional Domain,Regra de Negócio,server.ts,validateConfig,Function called during server startup to validate configuration.,"void collectDurationPromise('validateConfig', validateConfig)({})"
+Server,Functional Domain,Regra de Negócio,server.ts,validatePreconditions,Validates preconditions before processing the request,validatePreconditions
+Server,Functional Domain,Regra de Negócio,server.ts,validateConfig,Validates the configuration before processing the request,validateConfig
+Server,Functional Domain,Regra de Negócio,server.ts,ensureFileIsPassed,Ensures that a file is passed in the request,ensureFileIsPassed
+Server,Functional Domain,Regra de Negócio,server.ts,security.appendUserId,Appends user ID to the request,security.appendUserId()
+Server,Functional Domain,Regra de Negócio,server.ts,metrics.observeFileUploadMetricsMiddleware,Observes file upload metrics,metrics.observeFileUploadMetricsMiddleware()
+Server,Functional Domain,Regra de Negócio,server.ts,utils.asyncHandler(addMemory),Handles asynchronous operations for adding memory,utils.asyncHandler(addMemory())
+Server,Functional Domain,Regra de Negócio,server.ts,rateLimit,Limits the rate of requests,rateLimit
+Server,Functional Domain,Regra de Negócio,server.ts,security.isAuthorized,Checks if the user is authorized,security.isAuthorized()
+Server,Functional Domain,Regra de Negócio,server.ts,security.denyAll,Denies all requests,security.denyAll()
+Server,Functional Domain,Regra de Negócio,server.ts,verify.jwtChallenges,Verifies JWT challenges,verify.jwtChallenges()
+Server,Functional Domain,Regra de Negócio,server.ts,security.updateAuthenticatedUsers,Updates authenticated users,security.updateAuthenticatedUsers()
+Server,Functional Domain,Regra de Negócio,server.ts,verify.registerAdminChallenge,Verifies register admin challenge,verify.registerAdminChallenge()
+Server,Functional Domain,Regra de Negócio,server.ts,verify.passwordRepeatChallenge,Verifies password repeat challenge,verify.passwordRepeatChallenge()
+Server,Functional Domain,Regra de Negócio,server.ts,verify.emptyUserRegistration,Verifies empty user registration,verify.emptyUserRegistration()
+Server,Functional Domain,Regra de Negócio,server.ts,verify.forgedFeedbackChallenge,Verifies forged feedback challenge,verify.forgedFeedbackChallenge()
+Server,Functional Domain,Regra de Negócio,server.ts,verifyCaptcha,Verifies captcha,verifyCaptcha()
+Server,Functional Domain,Regra de Negócio,server.ts,verify.captchaBypassChallenge,Verifies captcha bypass challenge,verify.captchaBypassChallenge()
+Server,Functional Domain,Regra de Negócio,server.ts,basketItems.quantityCheckBeforeBasketItemUpdate,Checks quantity before updating basket item,basketItems.quantityCheckBeforeBasketItemUpdate()
+Server,Functional Domain,Regra de Negócio,server.ts,basketItems.quantityCheckBeforeBasketItemAddition,Checks quantity before adding basket item,basketItems.quantityCheckBeforeBasketItemAddition()
+Server,Functional Domain,Regra de Negócio,server.ts,basketItems.addBasketItem,Adds basket item,basketItems.addBasketItem()
+Server,Functional Domain,Regra de Negócio,server.ts,payment.delPaymentMethodById,Deletes payment method by ID,payment.delPaymentMethodById()
+Server,Functional Domain,Regra de Negócio,server.ts,payment.getPaymentMethodById,Gets payment method by ID,payment.getPaymentMethodById()
+Server,Functional Domain,Regra de Negócio,server.ts,address.delAddressById,Deletes address by ID,address.delAddressById()
+Server,Functional Domain,Regra de Negócio,server.ts,address.getAddressById,Gets address by ID,address.getAddressById()
+Server,Functional Domain,Regra de Negócio,server.ts,delivery.getDeliveryMethods,Gets delivery methods,delivery.getDeliveryMethods()
+Server,Functional Domain,Regra de Negócio,server.ts,delivery.getDeliveryMethod,Gets delivery method,delivery.getDeliveryMethod()
+Server,Functional Domain,Regra de Negócio,server.ts,twoFactorAuth.verify,Verifies two-factor authentication,twoFactorAuth.verify
+Server,Functional Domain,Regra de Negócio,server.ts,twoFactorAuth.status,Gets two-factor authentication status,twoFactorAuth.status
+Server,Functional Domain,Regra de Negócio,server.ts,twoFactorAuth.setup,Sets up two-factor authentication,twoFactorAuth.setup
+Server,Functional Domain,Regra de Negócio,server.ts,twoFactorAuth.disable,Disables two-factor authentication,twoFactorAuth.disable
+Server,Functional Domain,Regra de Negócio,server.ts,passkey.registerOptions,Registers passkey options,passkey.registerOptions
+Server,Functional Domain,Regra de Negócio,server.ts,passkey.registerVerify,Verifies passkey registration,passkey.registerVerify
+Server,Functional Domain,Regra de Negócio,server.ts,passkey.loginOptions,Logs in with passkey options,passkey.loginOptions
+Server,Functional Domain,Regra de Negócio,server.ts,passkey.loginVerify,Verifies passkey login,passkey.loginVerify
+Server,Functional Domain,Regra de Negócio,server.ts,passkey.listCredentials,Lists passkey credentials,passkey.listCredentials
+Server,Functional Domain,Regra de Negócio,server.ts,passkey.deleteCredential,Deletes passkey credential,passkey.deleteCredential
+Server,Functional Domain,Regra de Negócio,server.ts,verify.databaseRelatedChallenges,Verifies database-related challenges,verify.databaseRelatedChallenges
+Server,Functional Domain,Regra de Negócio,server.ts,WalletModel.create,Creates a wallet model,WalletModel.create
+Server,Functional Domain,Regra de Negócio,server.ts,resource.list.fetch.after,Translates descriptions and questions in fetched instances,context.instance[i].description = req.__(context.instance[i].description)
+Server,Functional Domain,Regra de Negócio,server.ts,resource.read.send.before,Translates description and question in read instance,context.instance.description = req.__(context.instance.description)
+Server,Functional Domain,Regra de Negócio,server.ts,login,Handles user login,"app.post('/rest/user/login', login())"
+Server,Functional Domain,Regra de Negócio,server.ts,changePassword,Handles user password change,"app.get('/rest/user/change-password', utils.asyncHandler(changePassword()))"
+Server,Functional Domain,Regra de Negócio,server.ts,resetPassword,Handles user password reset,"app.post('/rest/user/reset-password', utils.asyncHandler(resetPassword()))"
+Server,Functional Domain,Regra de Negócio,server.ts,securityQuestion,Handles security question retrieval,"app.get('/rest/user/security-question', utils.asyncHandler(securityQuestion()))"
+Server,Functional Domain,Regra de Negócio,server.ts,retrieveLoggedInUser,Retrieves logged-in user details,"app.get('/rest/user/whoami', utils.asyncHandler(retrieveLoggedInUser()))"
+Server,Functional Domain,Regra de Negócio,server.ts,authenticatedUsers,Retrieves authenticated users,"app.get('/rest/user/authentication-details', utils.asyncHandler(authenticatedUsers()))"
+Server,Functional Domain,Regra de Negócio,server.ts,searchProducts,Searches for products,"app.get('/rest/products/search', utils.asyncHandler(searchProducts()))"
+Server,Functional Domain,Regra de Negócio,server.ts,retrieveBasket,Retrieves user basket,"app.get('/rest/basket/:id', utils.asyncHandler(retrieveBasket()))"
+Server,Functional Domain,Regra de Negócio,server.ts,placeOrder,Places an order,"app.post('/rest/basket/:id/checkout', placeOrder())"
+Server,Functional Domain,Regra de Negócio,server.ts,applyCoupon,Applies a coupon to the basket,"app.put('/rest/basket/:id/coupon/:coupon', utils.asyncHandler(applyCoupon()))"
+Server,Functional Domain,Regra de Negócio,server.ts,retrieveAppVersion,Retrieves application version,"app.get('/rest/admin/application-version', utils.asyncHandler(retrieveAppVersion()))"
+Server,Functional Domain,Regra de Negócio,server.ts,retrieveAppConfiguration,Retrieves application configuration,"app.get('/rest/admin/application-configuration', utils.asyncHandler(retrieveAppConfiguration()))"
+Server,Functional Domain,Regra de Negócio,server.ts,repeatNotification,Handles repeat notification,"app.get('/rest/repeat-notification', utils.asyncHandler(repeatNotification()))"
+Server,Functional Domain,Regra de Negócio,server.ts,continueCode,Handles continue code,"app.get('/rest/continue-code', utils.asyncHandler(continueCode()))"
+Server,Functional Domain,Regra de Negócio,server.ts,continueCodeFindIt,Handles continue code for find it,"app.get('/rest/continue-code-findIt', utils.asyncHandler(continueCodeFindIt()))"
+Server,Functional Domain,Regra de Negócio,server.ts,continueCodeFixIt,Handles continue code for fix it,"app.get('/rest/continue-code-fixIt', utils.asyncHandler(continueCodeFixIt()))"
+Server,Functional Domain,Regra de Negócio,server.ts,restoreProgress.restoreProgressFindIt,Restores progress for find it,"app.put('/rest/continue-code-findIt/apply/:continueCode', utils.asyncHandler(restoreProgress.restoreProgressFindIt()))"
+Server,Functional Domain,Regra de Negócio,server.ts,restoreProgress.restoreProgressFixIt,Restores progress for fix it,"app.put('/rest/continue-code-fixIt/apply/:continueCode', utils.asyncHandler(restoreProgress.restoreProgressFixIt()))"
+Server,Functional Domain,Regra de Negócio,server.ts,restoreProgress.restoreProgress,Restores progress,"app.put('/rest/continue-code/apply/:continueCode', utils.asyncHandler(restoreProgress.restoreProgress()))"
+Server,Functional Domain,Regra de Negócio,server.ts,captchas,Handles captcha retrieval,"app.get('/rest/captcha', utils.asyncHandler(captchas()))"
+Server,Functional Domain,Regra de Negócio,server.ts,imageCaptchas,Handles image captcha retrieval,"app.get('/rest/image-captcha', utils.asyncHandler(imageCaptchas()))"
+Server,Functional Domain,Regra de Negócio,server.ts,trackOrder,Tracks an order,"app.get('/rest/track-order/:id', trackOrder())"
+Server,Functional Domain,Regra de Negócio,server.ts,countryMapping,Retrieves country mapping,"app.get('/rest/country-mapping', utils.asyncHandler(countryMapping()))"
+Server,Functional Domain,Regra de Negócio,server.ts,saveLoginIp,Saves login IP,"app.get('/rest/saveLoginIp', utils.asyncHandler(saveLoginIp()))"
+Server,Functional Domain,Regra de Negócio,server.ts,getUserProfile,Handles GET requests to '/profile',"app.get('/profile', utils.asyncHandler(getUserProfile()))"
+Server,Functional Domain,Regra de Negócio,server.ts,updateUserProfile,Handles POST requests to '/profile',"app.post('/profile', utils.asyncHandler(updateUserProfile()))"
+Server,Functional Domain,Regra de Negócio,server.ts,serveCodeSnippet,Handles GET requests to '/snippets/:challenge',"app.get('/snippets/:challenge', utils.asyncHandler(serveCodeSnippet()))"
+Server,Functional Domain,Regra de Negócio,server.ts,checkVulnLines,Handles POST requests to '/snippets/verdict',"app.post('/snippets/verdict', utils.asyncHandler(checkVulnLines()))"
+Server,Functional Domain,Regra de Negócio,server.ts,serveCodeFixes,Handles GET requests to '/snippets/fixes/:key',"app.get('/snippets/fixes/:key', utils.asyncHandler(serveCodeFixes()))"
+Server,Functional Domain,Regra de Negócio,server.ts,checkCorrectFix,Handles POST requests to '/snippets/fixes',"app.post('/snippets/fixes', utils.asyncHandler(checkCorrectFix()))"
+Server,Functional Domain,Regra de Negócio,server.ts,serveMetrics,Handles GET requests to '/metrics',"app.get('/metrics', utils.asyncHandler(metrics.serveMetrics()))"
+Server,Functional Domain,Regra de Negócio,server.ts,serveAngularClient,Serves Angular client,app.use(utils.asyncHandler(serveAngularClient()))
+Server,Functional Domain,Regra de Negócio,server.ts,errorHandlingChallenge,Verifies error handling challenge,app.use(verify.errorHandlingChallenge())
+Server,Functional Domain,Regra de Negócio,server.ts,errorhandler,Handles errors,app.use(errorhandler())
+Server,Functional Domain,Regra de Negócio,server.ts,configureApp,Configures the application,"configureApp(app, sequelize)"
+Server,Functional Domain,Regra de Negócio,server.ts,uploadToMemory,Uploads files to memory with size limit,"const uploadToMemory = multer({ storage: multer.memoryStorage(), limits: { fileSize: 200000 } })"
+Server,Functional Domain,Regra de Negócio,server.ts,sequelize.sync,Synchronizes Sequelize models,await sequelize.sync({ force: true })
+Server,Functional Domain,Regra de Negócio,server.ts,preconditionsReady,Checks preconditions readiness,await preconditionsReady
+Server,Functional Domain,Regra de Negócio,server.ts,datacreator,Creates data,await datacreator()
+Server,Functional Domain,Regra de Negócio,server.ts,registerWebsocketEvents,Registers websocket events,registerWebsocketEvents(server)
+Server,Functional Domain,Regra de Negócio,server.ts,customizeApplication,Customizes the application,"void collectDurationPromise('customizeApplication', customizeApplication)()"
+Server,Functional Domain,Regra de Negócio,server.ts,customizeEasterEgg,Customizes the easter egg,"void collectDurationPromise('customizeEasterEgg', customizeEasterEgg)()"
+Datacreator,Functional Domain,Regra de Negócio,data/datacreator.ts,deleteUser,Deletes a user by ID using the UserModel.,await UserModel.destroy({ where: { id: userId } })
+Datacreator,Functional Domain,Regra de Negócio,data/datacreator.ts,deleteProduct,Deletes a product by ID using the ProductModel.,await ProductModel.destroy({ where: { id: productId } })
+Datacreator,Functional Domain,Regra de Negócio,data/datacreator.ts,Generate Admin Email,Concatenate 'admin@' with the application domain to form the admin email address.,const adminEmail = 'admin@' + config.get<string>('application.domain')
+Datacreator,Functional Domain,Regra de Negócio,data/datacreator.ts,Prepare Filesystem,Replace the base URL in the provider-metadata.json file with the server base URL from the configuration.,"utils.replaceInFile('.well-known/csaf/provider-metadata.json', 'http://localhost:3000', config.get<string>('server.baseUrl'))"
